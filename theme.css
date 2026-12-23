@@ -1,0 +1,159 @@
+/* Photographic studio. Retain the native high-contrast and print rules. */
+@media screen and (forced-colors:none) {
+  :root {
+    color-scheme: dark;
+    --ground:#101113; --paper:#1e2023; --wash:#292b2f;
+    --ink:#f1efe9; --dark:var(--ink); --muted:#b5b8be;
+    --line:#404348; --frame:#777b82;
+    --gold:#efbc7c; --rust:#fccf92; --on-gold:#221d16; --chosen:#3d3328;
+    --shadow:0 6px 20px #0002;
+    --studio:radial-gradient(ellipse at 43% 35%,#697173,#3a4145 66%,#1e2328);
+    --film:#141517;
+  }
+  body {background:var(--ground)}
+  button,.adjust button,.optionsBar :is(button,select),.ratingGrid select {background:var(--wash)}
+  button.primary {color:var(--on-gold);background:var(--gold);border-color:var(--gold);box-shadow:none}
+  input,.adjust input {accent-color:var(--gold)}
+  input::placeholder,textarea::placeholder {color:var(--muted);opacity:1}
+  a,summary,.part output,.strip .ico {color:var(--rust)}
+  :focus-visible,.views [aria-pressed=true]:focus-visible {outline-color:#ffddaa}
+  .mast {background:var(--ground);color:var(--ink);border-color:transparent}
+  .identity h1 em {font-weight:400}
+  #subtitle,#angle,.compare span {color:var(--muted)}
+  #utility button {color:var(--ink);background:var(--film);border-color:#55585e}
+  .sections {background:var(--film);box-shadow:none}
+  .sections [aria-current] {background:linear-gradient(0deg,#efbc7c19,transparent);color:var(--rust)}
+  .sections [aria-current]:after {background:var(--gold);height:3px}
+  .badge {background:var(--wash)}
+  .editor,.albumView,dialog,.albumGrid article,.console {
+    background:var(--paper);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)
+  }
+
+  /* Viewfinder and editing handles. Specific scene backgrounds still win. */
+  .ground {background:var(--studio);box-shadow:0 0 0 1px #ffffff24}
+  .glass.detail canvas,.glass.dual canvas,.glass.overlap #pinned,.ground:has(.overlap) .glass {
+    background:var(--studio);outline-color:#ffffff24
+  }
+  .ground:before,.ground:after {--dark:#fff1db99}
+  .meter:before,.meter:after {background:repeating-linear-gradient(0deg,#fff6 0 1px,transparent 1px 10px)}
+  .glass.dual:before {border-color:#ffffff88}
+  .technical,.glass.dual figcaption,.glass.overlap figcaption {
+    color:var(--ink);background:#14171be6
+  }
+  .console .views button,.compare button,#sculptHost button,.modeRow button,#peek {
+    color:var(--ink);background:var(--wash);border-color:var(--frame)
+  }
+  .console .views button[aria-pressed=true],.compare button[aria-pressed=true],
+  #sculptHost button[aria-pressed=true],.modeRow button[aria-pressed=true],#peek[aria-pressed=true] {
+    color:var(--on-gold);background:var(--gold);border-color:var(--gold);box-shadow:none
+  }
+  .sf-handles b,.sf-handles i::after {
+    color:var(--ink);background:#191b1ee6;border-color:var(--ink);box-shadow:0 1px 4px #0006
+  }
+  .sf-handles i {background:var(--ink);box-shadow:0 1px 1px #0007}
+  .sf-handles button[aria-pressed=true] b,.sf-handles button[aria-pressed=true] i::after {
+    color:var(--on-gold);border-color:var(--on-gold)
+  }
+  #sculptHost {border-color:var(--line)}
+  .presets button,.plate,.swatches canvas,#alternates canvas {background:var(--studio)}
+  .presets small {background:var(--film);color:var(--gold)}
+  .presets button[aria-pressed=true] small {color:var(--on-gold)}
+  #mix,.featureTabs button {background:var(--wash);border-color:var(--frame)}
+  #mix,.sf-hint {color:var(--rust)}
+  .featureTabs button[aria-pressed=true],.sf-panel button[aria-pressed=true],
+  .optionsBar button[aria-pressed=true],.swatches button[aria-pressed=true],
+  .proofSwitch [aria-pressed=true],#finishOriginal[aria-pressed=true],
+  .albumStar[aria-pressed=true] {
+    background:var(--gold);color:var(--on-gold);border-color:var(--gold)
+  }
+  .opts button[aria-pressed=true],.firstChoice button,.caseLink,#finish,#keepProof[aria-pressed=true] {
+    background:var(--chosen);color:var(--rust);border-color:var(--gold)
+  }
+  #guide.caseLink {background:var(--gold);color:var(--on-gold);font-weight:700}
+  #memoryStart {background:var(--film);color:var(--ink);border-color:var(--line)}
+  .part.picked {background:var(--chosen);box-shadow:0 0 0 5px var(--chosen)}
+  .part.picked output {background:var(--film)}
+  .paint,.sw {border-color:#fffa}
+  .toothView figure,.swatches {background:var(--film)}
+  .prompt {background:var(--wash)}
+
+  /* Confidence, printed versions and saved designs. */
+  .recallCard,.proofBar,.finishBar,#proofLoupe {background:var(--wash);border-color:var(--line)}
+  .recallCard {border-left-color:var(--gold)}
+  #editRecall span,#ratingCount {color:var(--gold)}
+  #ratingTags button {background:var(--paper);border-color:var(--frame)}
+  #ratingTags [data-level="0"],.recall .rec-match td:last-child {
+    background:#213a34;color:#ace6c9;border-color:#699884
+  }
+  #ratingTags [data-level="2"],#ratingTags [data-level="3"],.recall .rec-diff td:last-child {
+    background:var(--chosen);color:var(--rust);border-color:#ba8f58
+  }
+  #ratingTags [data-level="4"] {background:#22374c;color:#c2e6ff;border-color:#7298bb}
+  #proofGrid,#proofGrid .isKept:before {background:var(--film)}
+  #proofGrid button,#keptGrid button,#proofGrid button canvas,.proofPair figure,.finishFrames figure {
+    background:var(--studio)
+  }
+  #proofGrid button span,#keptGrid button span,.proofPair figcaption {
+    color:var(--ink);background:var(--wash)
+  }
+  #proofGrid [aria-pressed=true] span,#keptGrid [aria-pressed=true] span {
+    background:var(--gold);color:var(--on-gold)
+  }
+  .proofPair figure:last-child figcaption,.finishFrames figcaption {background:var(--film);color:var(--rust)}
+  .albumGrid .flipProfile span {background:var(--film);color:var(--rust);border-color:var(--frame)}
+  dialog::backdrop {background:#050608b8}
+  .dialogHead,#notice:not(:empty) {background:var(--film);color:var(--ink)}
+  .warn {background:#412925;color:#ffbda7}
+  .remove {color:#ffbda7;border-color:#c58372}
+
+  /* Witness notes and the contact sheet. Leave the illustrated station intact. */
+  .cases {
+    --cf-ink:var(--ink); --cf-rust:var(--rust); --cf-paper:var(--paper);
+    --cf-rule:var(--line); --cf-brass:var(--gold); --cf-text:var(--ink); --cf-muted:var(--muted)
+  }
+  .cases button {border-color:var(--frame)}
+  .cases .cf-sheet {border-top-color:var(--gold);box-shadow:var(--shadow)}
+  .cases .cf-note,.cases .cf-disclaimer,.cases .cf-direction {
+    background:var(--wash);color:var(--ink)
+  }
+  .cases .cf-direction {border-color:var(--line)}
+  .cases .cf-direction strong,.cases .cf-model .cf-badge,.cases .cf-pick[aria-pressed=true] {
+    color:var(--on-gold);background:var(--gold);border-color:var(--gold)
+  }
+  .cases button[aria-pressed=true],.cases .cf-hint:not(:empty),.cases .cf-summary,
+  .cases .cf-decision .cf-choices button,.cases .cf-decision>button:not(.primary) {
+    background:var(--chosen);color:var(--rust);border-color:var(--gold)
+  }
+  .cases .cf-film {background:var(--film);border-color:var(--line);box-shadow:var(--shadow)}
+  .cases .cf-print,.recall .rec-photo,.recall .rec-print {background:var(--studio)}
+  .cases .cf-chin,.cases .cf-draft {background:var(--wash)}
+  .cases .cf-pillar span,.cases .cf-badge {background:var(--film)}
+  .cases .cf-model {
+    background-color:#343a40;
+    background-image:linear-gradient(90deg,#ffffff0d 1px,transparent 1px),linear-gradient(#ffffff0d 1px,transparent 1px)
+  }
+
+  .recall {
+    --rc-ink:var(--ink); --rc-film:var(--film); --rc-paper:var(--paper);
+    --rc-board:var(--wash); --rc-line:var(--line); --rc-rule:var(--frame);
+    --rc-muted:var(--muted); --rc-rust:var(--rust); --rc-brass:var(--gold);
+    --rc-wash:var(--chosen); --rc-focus:#ffddaa; --rc-shadow:#0003
+  }
+  .recall .rec-art {background:radial-gradient(ellipse at 38% 48%,#454648,var(--film))}
+  .recall .rec-option input[type="radio"] {accent-color:var(--gold)}
+  .recall .rec-option:has(input:checked) {border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  .recall .rec-track [aria-current],.recall .rec-tools button[aria-pressed=true],
+  .recall .rec-pair figure + figure figcaption {
+    background:var(--gold);border-color:var(--gold);color:var(--on-gold)
+  }
+  .recall .rec-pair figcaption {background:var(--film);color:var(--ink)}
+
+  @media (hover:hover) {
+    button.primary:hover {background:var(--rust)}
+    .cases button:not(:disabled,[aria-pressed=true]):hover {border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+  }
+}
+
+@media screen and (forced-colors:active) {
+  .strip .ico,.cases .cf-name svg {color:inherit}
+}

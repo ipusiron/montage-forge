@@ -1,0 +1,273 @@
+/* Four landmarks on a single workbench. No panel swap on navigation. */
+.benchRail{display:flex;gap:6px;align-items:stretch;background:var(--paper);padding-block:6px;margin:-6px 0 6px}
+.benchJump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-width:0}
+.benchRail>#undo{flex:0 0 44px;min-height:46px;padding:2px;justify-content:center;color:var(--rust);scroll-margin-top:var(--preview-bottom,0px)}
+.benchRail>#undo:focus-visible{outline-offset:-4px}
+.benchJump button,.benchJump #toFeatures{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;padding:5px 2px;line-height:1.25;min-height:46px;min-width:0;order:0;font-size:.91rem;color:var(--ink);border:1px solid var(--line);background:var(--wash);overflow-wrap:anywhere}
+.benchJump button span,.benchTitle span{font:600 .76rem/1.3 Consolas,monospace;color:var(--rust);letter-spacing:.02em}
+.benchJump :is(button,#toFeatures)[aria-current]{background:var(--chosen);border-color:var(--gold);box-shadow:inset 0 -2px var(--gold);color:var(--rust)}
+.benchJump button:focus-visible{outline-offset:-3px}
+.benchTitle{color:var(--ink);font:700 1rem/1.45 system-ui,sans-serif;letter-spacing:0;display:flex;align-items:center;gap:9px;margin:0;min-width:0}
+.benchTitle span{border-right:1px solid var(--frame);padding-right:9px;flex:none}
+.editor>.benchTitle{padding-top:14px;border-top:1px solid var(--line);margin:2px 0 10px}
+.editor #source:empty{display:none}
+.editor #purpose{margin-block:6px}
+#styleGuide{font-size:.88rem;line-height:1.45;color:var(--ink);margin:6px 0 0}
+#styleGuide span{display:block}
+#styleGuide strong{color:var(--rust)}
+.bench>#styleGuide{margin:0 0 8px;font-size:.84rem}
+#styleGuide .shortGuide{display:none}
+@media(max-width:879px) and (max-height:660px){
+  #main:has(.bench>#styleGuide:not([hidden])){padding-top:4px}
+  .bench>#styleGuide:not([hidden])~.console{padding-block:2px 6px;margin-bottom:5px}
+  .bench>#styleGuide{margin-bottom:4px;font-size:.81rem;line-height:1.3}
+  #styleGuide span{display:none}
+  #styleGuide .shortGuide{display:block}
+}
+.editor .starter{margin:4px 0 10px}
+.starter .caption{flex-wrap:wrap}
+.starter .caption .benchTitle span{flex:none}
+.starter .caption #otherFaces{margin-left:auto}
+.starter #photoEntry{grid-template-columns:.87fr 1fr 1.14fr;gap:6px;margin-bottom:3px}
+.starter #photoEntry :is(button,#fromHistory){grid-column:auto;justify-content:center;gap:6px;padding:4px 2px;background:var(--wash);color:var(--ink);font-size:.86rem}
+.starter #photoEntry .ico{color:var(--rust);width:18px}
+.editor .recallCard{margin:0 0 16px}
+.editor .optionsBar{margin:0 0 8px}
+.editor .saveRow{margin-top:6px;padding-top:0;border-top:none}
+@media(min-width:880px) and (min-height:510px){
+  .benchRail{position:sticky;top:0;z-index:2;box-shadow:0 3px 0 var(--paper)}
+  .bench .editor :is(button,input,select,summary){scroll-margin-block-start:66px}
+  .bench .benchJump button{scroll-margin-block-start:0}
+}
+@media(max-width:1079px){
+  .benchJump button,.benchJump #toFeatures{font-size:.82rem}
+  .benchTitle{font-size:.94rem}
+}
+@media(max-width:480px),(min-width:880px) and (max-width:1000px){
+  .benchJump button span{font-size:.71rem}
+  .starter #photoEntry{gap:4px}
+  .starter #photoEntry :is(button,#fromHistory){font-size:.79rem}
+  .starter #photoEntry .ico{display:none}
+}
+@media screen and (min-width:320px) and (max-width:540px){
+  .mast .frame{padding:6px 0;gap:4px}
+  .mast .identity{gap:5px}
+  .mast .identity h1{font-size:clamp(1.03rem,5.3vw,1.55rem)}
+  .mast .identity img{width:29px;height:29px}
+  .mast #subtitle{font-size:.66rem}
+  .mast #utility{gap:3px;flex:0 0 auto}
+  .mast #utility button{min-width:44px;min-height:44px;padding:4px;font-size:.78rem}
+  .mast #utility .ico{margin:0;width:19px;height:19px}
+  .mast #utility :is(#help,#audio) span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+  .mast #audio[aria-pressed=true]{color:var(--rust);border-color:var(--gold)}
+  .sections button{min-height:46px;padding-block:4px}
+  #main.bench{padding-block:9px}
+  .bench .console{margin-bottom:8px}
+  .bench .editor{padding:8px}
+}
+@media(max-width:359px){
+  .mast .identity img{display:none}
+  .benchTitle{font-size:.86rem;gap:5px}
+  .benchTitle span{padding-right:5px}
+  .starter #photoEntry :is(button,#fromHistory){font-size:.76rem}
+}
+@media(max-height:660px) and (max-width:639px){
+  .bench .firstChoice{display:none}
+}
+@media(hover:hover){
+  .benchJump button:hover,.benchJump #toFeatures:hover,.starter #photoEntry :is(button,#fromHistory):hover{border-color:var(--rust);color:var(--rust)}
+}
+@media(forced-colors:active){
+  .benchJump :is(button,#toFeatures)[aria-current]{border:2px solid Highlight;text-decoration:underline}
+  .benchJump{background:Canvas}
+}
+@media print{.benchRail{display:none}}
+
+.editor .flexHead #finish{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:.83rem;padding-inline:9px;border-color:var(--frame);background:var(--wash);color:var(--rust)}
+.editor .flexHead #finish .ico{width:16px}
+@media(max-width:420px),(min-width:880px) and (max-width:979px){
+  .editor #editorLabel{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .editor .flexHead #finish{flex:1;padding-inline:1px}
+}
+@media(max-width:365px){
+  .editor .flexHead #finish .ico{display:none}
+  .editor .flexHead #finish{font-size:.75rem}
+}
+@media(max-width:639px) and (max-height:680px){
+}
+
+#dialog:has(.contactStrip){width:min(94vw,1160px)}
+@media(min-width:620px){
+  .contactStrip{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+}
+.workshopHelp{display:grid;gap:4px}
+.workshopHelp summary{background:var(--wash);padding:11px;min-height:44px;cursor:pointer;font-weight:650;border-radius:5px}
+.workshopHelp details[open] summary{color:var(--rust)}
+.workshopHelp p{line-height:1.65;margin:9px 5px 14px}
+.compare #compare[aria-pressed=true]{display:grid;grid-template-columns:auto 1fr;line-height:1.25;gap:1px 6px;align-items:center}
+#compare small{display:block;grid-column:2;font-size:.76rem;font-weight:500}
+.compare #compare[aria-pressed=true] .ico{grid-row:1/3}
+@media(max-width:540px){
+  .compare #compare[aria-pressed=true]{display:block}
+  .compare #compare[aria-pressed=true] .ico{display:none}
+  #compare small{font-size:.7rem}
+  .console:has(#mouthInset:not([hidden])) #compare small{display:none}
+}
+
+#autosaveMode{display:none}
+@media(min-width:1120px){
+  #autosaveMode{display:block;color:#dae7e8;font-size:.75rem;line-height:1.3;margin-right:4px;font-weight:500;max-width:7.4em;overflow-wrap:anywhere;min-height:44px;padding:2px 6px;text-decoration:underline;text-underline-offset:3px}
+}
+.importPrivacy .importEnable{margin-top:6px;font-size:.86rem;white-space:normal}
+.editor #quickSave{padding-inline:8px;gap:5px;font-size:.87rem}
+.editor .flexHead+#savedAlbum{margin:5px 0;min-height:44px}
+@media(max-width:495px),(min-width:880px) and (max-width:1099px){
+  .editor #editorLabel{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .editor .flexHead #finish{flex:1}
+}
+@media(max-width:390px){
+  .editor #quickSave{padding-inline:3px;gap:3px;font-size:.77rem}
+  .editor .flexHead #finish .ico{display:none}
+}
+@media(max-width:355px){
+  .editor #quickSave .ico{display:none}
+}
+
+#accountEdits{position:absolute;inset:6px auto auto 6px;max-width:calc(100% - 12px);border-left:3px solid var(--gold);background:#141517ed;color:#ffe0ae;padding:4px 7px;font-size:.79rem;line-height:1.4;pointer-events:none}
+#compare small{color:inherit}
+@media(max-width:640px){#accountEdits{font-size:.71rem;inset:2px auto auto 2px}}
+
+#dialog:has(.proof){scroll-padding-block:72px}
+#dialog .proof{height:auto;max-height:55dvh;object-fit:contain}
+#dialog #saveImage{position:sticky;bottom:5px;box-shadow:0 0 0 5px var(--paper)}
+
+@media screen and (max-width:879px){
+  .benchRail.pinSteps{position:sticky;top:var(--preview-bottom);z-index:2;box-shadow:0 2px var(--paper)}
+  .editor .benchJump button{scroll-margin-top:var(--preview-bottom,0px)}
+}
+
+/* Keep the next destination visible even halfway through a long feature list. */
+.benchJump button{position:relative}
+.benchJump button:not(:last-child)::after{
+  content:"";position:absolute;right:-10px;top:50%;width:5px;height:5px;
+  transform:translateY(-50%) rotate(45deg);border:solid var(--frame);border-width:2px 2px 0 0;
+}
+.benchJump button[aria-current]::after{border-color:var(--rust)}
+
+.bench .firstChoice #beginFace{flex:1.2;line-height:1.2;color:var(--on-gold);background:var(--gold)}
+.bench .editor #guide{margin-top:20px;color:var(--rust);background:transparent;border-color:var(--line);font-size:.85rem}
+.stepAction{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.stepAction small,.stepAction #startHint{margin:0;line-height:1.45;font-size:.82rem;color:var(--muted)}
+.stepAction button{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.9rem}
+.stepAction .primary{flex:0 1 auto;margin-left:auto;padding-inline:12px}
+.stepAction .ico{flex:none;width:18px;height:18px}
+.afterParts{margin:0 0 16px}
+.afterRecall{margin:8px 0 16px}
+#skipRecall{font-weight:500;border-color:transparent;color:var(--rust);background:transparent;text-decoration:underline;text-underline-offset:3px}
+#recallSection small{font-size:.76rem;font-weight:500;color:var(--rust);border:1px solid var(--frame);border-radius:4px;padding:1px 6px;flex:none}
+.editor .recallCard{margin:0}
+.recallCard #ratingGuide{margin:0 0 7px;color:var(--ink)}
+.recallCard #editRecall{font-size:.87rem;padding:6px 9px;text-align:center;border:1px solid var(--frame);background:var(--paper);color:var(--rust);flex:1}
+.recallCard #browse{flex:1}
+.editor .outputGuide{margin-bottom:6px;line-height:1.4}
+@media(max-width:510px),(min-width:880px) and (max-width:1130px){
+  .stepAction button,.stepAction .primary{padding-inline:5px;gap:4px;font-size:.81rem}
+  .stepAction small,.stepAction #startHint{font-size:.77rem}
+  .stepAction .ico{width:15px}
+}
+@media(max-width:359px){
+  .benchJump{gap:10px}
+  .benchJump button:not(:last-child)::after{right:-7px;height:4px;width:4px}
+  .benchJump button,.benchJump #toFeatures{font-size:.74rem}
+  .stepAction button{font-size:.78rem}
+}
+@media(hover:hover){
+  .bench .editor #guide:hover,.recallCard #editRecall:hover,#skipRecall:hover{background:var(--chosen);border-color:var(--rust)}
+}
+@media(forced-colors:active){
+  .benchJump button:not(:last-child)::after{border-color:CanvasText}
+  .stepAction button,#skipRecall,.bench .editor #guide{border:1px solid ButtonText}
+}
+
+/* The bottom of a wide screen can hold both 03 and 04. Indicate the destination
+   even when the page has no more room to scroll. */
+.editor[data-step="1"] #startSection .benchTitle,
+.editor[data-step="2"] #partsSection,
+.editor[data-step="3"] #recallSection,
+.editor[data-step="4"] #outputSection{color:var(--rust)}
+.editor[data-step="4"] .saveRow{outline:1px solid var(--gold);outline-offset:5px;border-radius:6px}
+.editor:is([data-step="3"],[data-step="4"]) #compareOptions,
+.editor[data-step="4"] #finishThisFace,
+.editor[data-step="4"] #browse,.bench:has(#compareModes:not([hidden])) #browse{background:var(--wash);color:var(--ink);border-color:var(--frame)}
+.benchJump #toRecall span{font-size:.68rem;letter-spacing:0;white-space:nowrap}
+#controls input[type=range]{touch-action:pan-y pinch-zoom}
+@media(max-width:359px){
+  .benchJump button,.benchJump #toFeatures{padding-inline:0;font-size:.725rem}
+  .benchJump #toRecall span{font-size:.62rem}
+}
+@media(min-width:360px) and (max-width:479px){
+  .stepAction .primary{padding-inline:7px}
+}
+@container (max-width:17rem){
+  .benchJump{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .benchJump #toRecall span{white-space:normal}
+  .benchJump button:nth-child(2)::after{display:none}
+}
+
+/* Face changes: the undo offer shares the existing hint slot. */
+#switchLive{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.stepAction #undoSwitch{
+  min-height:44px;flex:1 1 0;min-width:0;max-width:15rem;padding:2px 4px;gap:0;
+  flex-direction:column;line-height:1.25;color:var(--rust);background:var(--chosen);border-color:var(--rust)
+}
+#undoSwitch small{font-size:.74rem;color:var(--ink);font-weight:400}
+#undoSwitch strong{display:flex;align-items:center;gap:5px}
+#restorePrevious{
+  display:flex;justify-content:flex-start;align-items:center;gap:10px;
+  width:100%;text-align:left;margin-top:8px;padding:4px 10px 4px 5px;
+  font-size:.89rem;color:var(--rust);background:var(--wash);border-color:var(--line)
+}
+#restorePrevious canvas{width:48px;height:48px;border-radius:4px;background:var(--studio);flex:none}
+#restorePrevious small{display:block;font-size:.8rem;color:var(--muted);font-weight:400}
+#restorePrevious .ico{margin-left:auto;flex:none}
+#draftStatus,#draftWarning,.draftSettings p{margin:5px 0;font-size:.85rem;line-height:1.5}
+#draftStatus,#draftWarning,.draftSettings #draftState{color:var(--rust)}
+.draftSettings{border-block:1px solid var(--line);padding-block:12px}
+#draftToggle{margin-top:4px;font-size:.9rem}
+@media (max-width:360px){
+  #undoSwitch small{font-size:.7rem}
+  #restorePrevious{gap:6px}
+}
+@media(hover:hover){
+  #restorePrevious:hover,.stepAction #undoSwitch:hover{border-color:var(--rust);color:var(--ink)}
+}
+@media(forced-colors:active){
+  #restorePrevious,.stepAction #undoSwitch{border:1px solid ButtonText}
+}
+
+@media(max-width:419px){
+  .benchJump{gap:6px}
+  .benchJump button:not(:last-child)::after{display:none}
+  .benchJump button,.benchJump #toFeatures{padding-inline:0;font-size:.76rem}
+  .benchJump #toRecall span{font:600 .64rem/1.3 system-ui,sans-serif;white-space:normal}
+}
+@media(max-width:354px){
+  .benchJump{gap:3px}
+  .benchRail{gap:4px}
+  .benchJump button,.benchJump #toFeatures{font-size:.7rem}
+}
+
+#moreSpace,#undo small{display:none}
+@media(max-width:879px){
+  .benchRail>#undo{display:flex;flex-direction:column;align-items:center;gap:1px}
+  .benchRail>#undo small{display:block;font-size:.7rem;line-height:1.2}
+  .benchRail>#undo .ico{width:17px;height:17px}
+  .console:has(#compareModes[hidden]):has(#mouthInset[hidden]):has([data-sculpt-mode=rotate][aria-pressed=true]) #moreSpace{display:block;min-height:44px;max-width:6.5em;padding:3px 5px}
+  .console:has(#compareModes[hidden]):has(#mouthInset[hidden]):has([data-sculpt-mode=rotate][aria-pressed=true]):has(#moreSpace[aria-pressed=true]) :is(#viewButtons,#sculptHost){display:none}
+  .console .compare #moreSpace[aria-pressed=true]{color:var(--on-gold);background:var(--gold)}
+  .compare span{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:354px){
+  .console .compare:has(#moreSpace){min-height:54px}
+  .console .compare button#moreSpace{font-size:.74rem;max-width:4.4em}
+}

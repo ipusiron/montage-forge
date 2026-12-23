@@ -1,0 +1,102 @@
+/* Album and save dialog share the workshop palette. */
+.albumView,.albumSave,.albumConfirm{min-width:0;overflow-wrap:anywhere}
+.albumView .flexHead{flex-wrap:wrap;justify-content:space-between}
+.albumView .flexHead h2{flex:1 1 auto}
+.albumView .flexHead small{display:inline-block}
+.albumView .fine,.albumView small,.albumView .entryActions button,.albumSave .fine{font-size:.875rem}
+.albumSave,.albumConfirm,.albumTransfer,.albumSaveActions{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:.65rem
+}
+.albumSave label,.albumConfirm>*{min-width:0}
+.albumSave input,.albumFilters input{font-size:1rem}
+.albumSave .albumCheck,.albumFilters .albumCheck{
+  display:flex;align-items:center;gap:.55rem;cursor:pointer;padding:.375rem .25rem;
+  min-width:44px;min-height:44px;font-weight:600;line-height:1.35
+}
+.albumCheck input{width:1.125rem;height:1.125rem;flex:0 0 1.125rem;margin:0}
+.albumTransfer{padding-top:.75rem;border-top:1px solid var(--line)}
+.albumFrom{font-weight:650;color:var(--dark);background:var(--wash);border-radius:5px;padding:.55rem .75rem}
+.albumSaveActions{grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr))}
+.albumSaveActions button{padding-inline:.375rem}
+.albumConfirm .actions{gap:.6rem}
+dialog:has(.albumSave){scroll-padding-top:5rem}
+dialog:has(.albumSave) .dialogHead{z-index:1;overflow-wrap:anywhere}
+dialog:has(.albumSave) .dialogBody{grid-template-columns:minmax(0,1fr);padding:1rem}
+.albumFilters{
+  display:flex;flex-wrap:wrap;align-items:end;gap:.5rem .75rem;background:var(--wash);
+  padding:.75rem;margin:1rem 0 .6rem;border-radius:7px;font-size:.9rem;font-weight:600
+}
+.albumFilters label:first-child{flex:1 1 22rem;min-width:0}
+.albumFilters input[type=search]{
+  display:block;width:100%;min-height:44px;background:var(--paper);border:1px solid var(--muted);
+  border-radius:5px;padding:.4rem .6rem;font-weight:400;margin-top:.25rem
+}
+.albumFilters button{border-color:var(--muted);padding-inline:.65rem}
+.albumView .albumGrid{margin-top:.875rem}
+.albumView [role=status][tabindex]{font-size:.925rem;color:var(--muted);font-weight:650}
+.albumHeading{display:flex;justify-content:space-between;gap:.625rem;align-items:start}
+.albumHeading>div{min-width:0}
+.albumHeading strong{color:var(--rust)}
+.albumStar{flex:0 0 max(44px,1.75em);aspect-ratio:1;font-size:1.5rem;padding:0;line-height:1.1;border-radius:50%;color:var(--dark)}
+.albumStar[aria-pressed=true]{background:var(--gold);border-color:var(--dark)}
+.albumTags{display:flex;gap:.375rem;flex-wrap:wrap}
+.albumTags:empty{display:none}
+.albumTags span{min-width:0;background:var(--wash);border-radius:.25rem;padding:.15rem .5rem;font-size:.875rem;color:var(--dark)}
+.albumHistory{align-self:flex-start;font-size:.875rem;margin-top:.6rem}
+.albumView .entryActions button{min-width:44px}
+.albumView .entryActions .remove{flex-grow:0}
+.albumView .entryActions{gap:.5rem}
+@media(min-width:34rem){
+  .albumTransfer{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+}
+@media(forced-colors:active){
+  .albumStar[aria-pressed=true]{border:3px double Highlight}
+  .albumTags span{border:1px solid CanvasText}
+}
+
+.albumGrid .plate{align-items:center}
+.albumGrid .plate>canvas{width:50%}
+.albumGrid .flipProfile{position:relative;width:50%;border:none;border-radius:0;padding:0;background:transparent}
+.albumGrid .flipProfile:focus-visible{outline-offset:-4px}
+.albumGrid .flipProfile canvas{display:block;width:100%;max-width:100%}
+.albumGrid .flipProfile span{position:absolute;bottom:4px;right:4px;background:var(--dark);color:var(--paper);padding:2px 7px;border-radius:5px;font-size:.77rem;border:1px solid var(--paper)}
+
+.albumView .albumDelta{font-weight:650;color:var(--rust);overflow-wrap:anywhere}
+
+.albumPair,.albumPair label{display:grid;gap:10px;min-width:0;align-items:center}
+.albumPair label{grid-template-columns:1em minmax(0,1fr);font-weight:700}
+.albumPair select{width:100%;min-width:0;font-size:1rem}
+.albumZoom summary{cursor:pointer;min-height:44px;padding:.65rem 0;font-weight:650}
+.albumZoom canvas{display:block;width:min(100%,300px);border-radius:7px}
+.albumPair canvas{display:block;width:100%;height:auto;background:#a0aca9;border-radius:7px}
+#albumSpot{border-color:var(--rust);color:var(--rust)}
+
+/* Feature values use the same dialog for the studio and the filtered album. */
+.albumOutput{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.albumOutput button{color:var(--rust)}
+dialog:has(.fx-panel){scroll-padding-top:5rem}
+dialog:has(.fx-panel) .dialogBody{grid-template-columns:minmax(0,1fr);padding:clamp(10px,2vw,18px)}
+dialog:has(.fx-panel) .dialogHead{z-index:2}
+.fx-panel{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.fx-panel label{display:grid;gap:5px;min-width:0;font-size:.9rem}
+.fx-panel select{display:block;min-width:0;width:100%;min-height:44px;border:1px solid var(--frame);color:var(--ink);background:var(--paper);border-radius:6px;font-size:1rem;font-weight:500;padding:6px}
+.fx-panel button{min-height:46px}
+.fx-sample{border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.fx-sample p{color:var(--rust);background:var(--wash);font-weight:700;padding:8px 12px;font-variant-numeric:tabular-nums}
+.fx-sample table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem}
+.fx-sample caption{text-align:left;font-size:.82rem;padding:7px 10px;color:var(--muted)}
+.fx-sample :is(th,td){text-align:left;vertical-align:top;padding:5px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fx-sample th{background:var(--wash)}
+.fx-sample th:first-child:nth-last-child(3){width:40%}
+.fx-sample th:nth-child(2):nth-last-child(2){width:19%}
+.fx-panel #fxStatus:empty{display:none}
+@media(max-width:480px){
+  .fx-panel{gap:8px}
+  dialog:has(.fx-panel) .dialogHead{padding:6px 10px}
+  dialog:has(.fx-panel) #dialogTitle{font-size:1.1rem}
+  .fx-panel label{gap:2px}
+  .fx-panel .fine{font-size:.8rem}
+  .fx-sample caption{padding:4px 6px}
+  .fx-sample :is(th,td){font-size:.81rem;padding:5px}
+  .fx-sample p{padding:7px}
+}

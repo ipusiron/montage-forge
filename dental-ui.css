@@ -1,0 +1,89 @@
+/* Scoped to the per-tooth controls, independently of the portrait renderer. */
+.mf-dental{
+  --d-ink:#f1efe9;--d-muted:#c5c5c4;--d-accent:#fccf92;
+  color:var(--d-ink);background:#1e2023;color-scheme:dark;
+  font-size:.875rem;line-height:1.45;min-width:0;border-radius:8px;
+  padding:10px 8px;container-type:inline-size;
+}
+.mf-dental *{box-sizing:border-box}
+.mf-dental .mf-d-opening,.mf-dental .mf-d-selected,.mf-dental .mf-d-head{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;
+}
+.mf-dental .mf-d-opening label,.mf-dental .mf-d-label{font-weight:650}
+.mf-dental output{font-size:.86rem;font-variant-numeric:tabular-nums;color:var(--d-accent)}
+.mf-dental #mouthOpen{display:block;margin:0;width:100%;min-height:44px;accent-color:var(--d-accent);cursor:pointer}
+.mf-dental .mf-d-head,.mf-dental .mf-d-foot,.mf-dental .mf-d-note{
+  font-size:.8rem;text-align:center;color:var(--d-muted);padding-block:5px;
+}
+.mf-dental .mf-d-note{text-align:start}
+.mf-dental .mf-d-head{padding-top:1px}
+.mf-dental .mf-d-selected{border-top:1px solid #51545a;padding-top:4px}
+.mf-dental strong{color:var(--d-accent)}
+.mf-dental .mf-d-label{margin-block:6px 4px}
+.mf-dental .mf-d-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.mf-dental .mf-d-options:has([data-align]){grid-template-columns:repeat(6,minmax(0,1fr))}
+.mf-dental [data-align]{grid-column:span 2}
+.mf-dental [data-align]:nth-child(n+4){grid-column:span 3}
+.mf-dental button{
+  border:1px solid #666a70;background:#2b2d31;color:var(--d-ink);min-height:44px;min-width:44px;
+  padding:4px 3px;line-height:1.3;font-size:.84rem;border-radius:6px;
+}
+.mf-dental button[aria-pressed=true]{background:var(--d-accent);border-color:var(--d-accent);color:#241909}
+.mf-dental button:is(:disabled,[aria-disabled=true]){opacity:.7;cursor:default}
+.mf-dental .mf-d-chart{
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
+  background:linear-gradient(#402f2d,#151416 40% 60%,#402f2d);
+  border-radius:8px;
+}
+.mf-dental button[data-tooth]{
+  display:grid;place-items:center;padding:0;background:transparent;border:0;
+  position:relative;min-height:44px;
+}
+.mf-dental button[data-tooth] svg{
+  width:100%;height:clamp(44px,15cqi,56px);stroke:none;display:block;pointer-events:none;
+}
+.mf-dental button[data-tooth][aria-pressed=true]{
+  background:#87512280;box-shadow:inset 0 0 0 2px var(--d-accent);
+}
+.mf-dental button[data-tooth][aria-pressed=true]::after{
+  content:"";position:absolute;top:1px;left:calc(50% - 6px);
+  border:6px solid transparent;border-top-color:var(--d-accent);
+}
+.mf-dental button[data-tooth]:nth-child(n+7)::after{top:auto;bottom:1px;transform:rotate(180deg)}
+@media (hover:hover){
+  .mf-dental button:enabled:not([aria-disabled=true]):hover{outline:1px solid var(--d-accent);outline-offset:-1px}
+}
+.mf-dental :is(button,input):focus-visible{outline:3px solid #8addff;outline-offset:-3px;z-index:2}
+@container (min-width:340px){
+  .mf-dental .mf-d-options:has([data-align]){grid-template-columns:repeat(5,minmax(0,1fr))}
+  .mf-dental .mf-d-options button[data-align]{grid-column:auto}
+}
+@container (max-width:263px){
+  .mf-dental .mf-d-chart{margin-inline:-8px}
+  .mf-dental button[data-tooth]{min-width:0}
+  .mf-dental .mf-d-opening{font-size:.8rem}
+  .mf-dental button{font-size:.8rem}
+}
+@media (forced-colors:active){
+  .mf-dental{color-scheme:light dark}
+  .mf-dental button[data-tooth] svg{forced-color-adjust:none;background:#211d1f;border-radius:5px}
+  .mf-dental .mf-d-options button[aria-pressed=true]{forced-color-adjust:none;background:Highlight;color:HighlightText;border-color:HighlightText;text-decoration:underline}
+  .mf-dental button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-3px}
+  .mf-dental :is(button,input):focus-visible{outline:3px dashed ButtonText;outline-offset:0}
+}
+
+.mf-d-closeup{position:relative}
+.mf-d-closeup canvas+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mf-dental .mf-d-current{flex:1;min-width:8em;font-size:.83rem}
+.mf-dental .mf-d-current>*{display:block}
+.mf-dental .mf-d-current strong{overflow-wrap:anywhere;text-wrap:balance}
+@container (max-width:300px){
+  .mf-dental:lang(en) .mf-d-current strong{min-height:2lh}
+}
+.mf-dental .mf-d-current span{font-size:.78rem;color:var(--d-muted)}
+.mf-dental .mf-d-numbers{
+  grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+  color:var(--d-muted);font:600 .78rem/1.2 Consolas,monospace;text-align:center;
+}
+.mf-dental .mf-d-numbers span:nth-child(3){border-right:1px solid #c4b198}
+.mf-dental .mf-d-numbers .mf-d-active{color:var(--d-accent);font-weight:bold;text-decoration:underline}

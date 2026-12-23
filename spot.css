@@ -1,0 +1,40 @@
+dialog:has(.spot){
+  width:min(96vw,660px);max-width:calc(100% - 12px);
+  max-height:95dvh;scroll-padding-block:5rem 1rem
+}
+dialog:has(.spot) .dialogHead{z-index:1;padding:7px 10px;overflow-wrap:anywhere}
+dialog:has(.spot) .dialogHead button{flex:none}
+dialog:has(.spot) h2{font-size:1.1rem}
+dialog:has(.spot) .dialogBody,.spot{display:grid;gap:.65rem;grid-template-columns:minmax(0,1fr)}
+dialog:has(.spot) .dialogBody{padding:.75rem}
+.spot select{
+  width:100%;min-height:44px;padding:6px;border-radius:6px;
+  background:var(--wash);color:var(--ink);border:1px solid var(--frame)
+}
+.spot :is(h3,.spotNote,.spotPair){text-align:center}
+.spotNote{color:var(--muted);font-size:.9rem;line-height:1.5}
+.spotPair,.spotActions{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.spotPair :is(button,figure){
+  display:flex;flex-direction:column;gap:6px;align-items:center;
+  padding:3px 3px 6px;border:2px solid var(--frame);border-radius:8px
+}
+.spotPair .spotMatch{border-color:var(--rust);color:var(--rust);font-weight:bold}
+.spot canvas{display:block;width:100%;border-radius:4px}
+.spotSample{justify-self:center;width:min(100%,20rem,44dvh)}
+.spotPair button{touch-action:manipulation}
+.spotPair figcaption{max-width:100%}
+.spotActions button{padding-inline:4px}
+.spotPair figcaption{font-size:.9rem}
+@media(min-width:600px){
+  dialog:has(.spot) .dialogBody{padding:1.25rem}
+  dialog:has(.spot) h2{font-size:1.25rem}
+  .spotPair figcaption{font-size:1rem}
+}
+@media(forced-colors:active){
+  .spotPair .spotMatch{outline:2px solid Highlight}
+  dialog:has(.spot) .dialogHead{background:Canvas}
+}
+
+/* Keep the answers on the bench out of sight while studying. */
+dialog:has(.spot)::backdrop{background:var(--ground,#141719)}
+@media(forced-colors:active){dialog:has(.spot)::backdrop{background:Canvas}}

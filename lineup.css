@@ -1,0 +1,130 @@
+/* Reversible evidence sheet. The grid keeps its original positions by default. */
+.cases .cf-sheet.cf-lab{display:block;padding:clamp(10px,2vw,24px)}
+.cases .cf-index button{flex-basis:5rem}
+@media (min-width:750px){.cases .cf-index button{flex-basis:auto}}
+@media (max-width:520px){
+  .cases .cf-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .cases .cf-index button{flex-direction:column;gap:1px;line-height:1.25;font-size:.82rem}
+  .cases .cf-index button span{font-size:.8rem}
+}
+.ln-entries,.ln-view,.ln-options,.ln-head,.ln-score,.ln-pair+label,.ln-input label{
+  display:flex;align-items:center;flex-wrap:wrap;gap:7px
+}
+.ln-entries:not(:has(button:not([hidden]))){display:none}
+.ln-entries{margin-bottom:9px}
+.ln-entries button{flex:auto;color:var(--rust)}
+.ln-board{font-size:.95rem;overflow-wrap:anywhere;color:var(--ink);--accent-line:var(--rust)}
+.ln-board :where(button,input,select,div,label,span,canvas,figure,p){min-width:0}
+.ln-head,.ln-score{justify-content:space-between}
+.ln-head{gap:8px 15px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.ln-head h2,.cases .ln-head .cf-title{font-size:clamp(1.12rem,2vw,1.5rem);margin:0 0 4px}
+.ln-practice{border-block-start:1px solid var(--line);padding-block-start:.4rem;margin-block-start:.4rem;font-size:.82rem;line-height:1.5}
+.ln-head p,.ln-info,.ln-live{font-size:.88rem;line-height:1.55}
+.ln-body,.ln-tools,.ln-input,.ln-challenge,.ln-tags,.ln-visual,.ln-duo{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:start;align-items:start
+}
+.ln-body{gap:16px}
+.ln-meter,.ln-guide{padding:10px 12px;border-radius:6px;background:var(--wash)}
+.ln-score strong{font-size:1.02rem;line-height:1.4}
+.ln-score strong+strong,.ln-hint,.ln-guide strong{color:var(--accent-line)}
+.ln-bars{display:flex;gap:2px;margin:8px 0}
+.ln-bars i{flex:1 1 0;height:9px;border:1px solid var(--frame);border-radius:1.5px}
+.ln-bars .ln-now{background:var(--accent-line);border-color:var(--accent-line)}
+.ln-bars .ln-possible{border-color:var(--accent-line);background:repeating-linear-gradient(-50deg,transparent 0 3px,var(--accent-line) 3px 5px)}
+.ln-board button{min-height:44px;min-width:min(44px,100%);font-size:.9rem}
+.ln-input [data-clue],.ln-tags button{display:grid;gap:8px;text-align:start;grid-template-columns:1fr auto;align-items:center}
+.ln-input [data-clue] b{color:var(--accent-line);font-size:.8rem}
+.ln-input [data-clue] small{grid-column:2;grid-row:1/3;white-space:nowrap}
+.ln-input [data-clue] span{grid-column:1}
+.ln-board small{font-weight:600}
+.ln-options button,.ln-view button{flex:1 0 auto;max-width:100%;padding-inline:8px}
+.ln-view button{flex:1 1 60px}
+.ln-view .ln-switch{flex-grow:1.45}
+.ln-board button[aria-pressed="true"],.cases .ln-board button[aria-pressed="true"]{background:var(--chosen,var(--dark));border-color:var(--accent-line);box-shadow:inset 3px 0 var(--accent-line);color:var(--ink)}
+.ln-board button[aria-pressed="true"] small,.ln-board button.ln-switch{color:var(--accent-line)}
+.ln-guide{font-size:.9rem;line-height:1.6;border-inline-start:3px solid var(--accent-line)}
+.ln-breakdown{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.ln-breakdown span{padding:3px 6px;border:1px solid var(--frame);background:var(--paper);font-size:.8rem;border-radius:4px}
+.ln-breakdown b{color:var(--accent-line);font-variant-numeric:tabular-nums}
+.ln-guide button{margin:7px 0;min-width:50%}
+.ln-hint:empty{display:none}
+.ln-visual{align-self:start}
+.ln-contact{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(4px,.5vw,8px)}
+.ln-contact .ln-tile,.cases .ln-contact .ln-tile{
+  display:block;position:relative;min-width:0;padding:0;border:1px solid var(--frame);overflow:hidden;background:var(--film,var(--wash))
+}
+.ln-tile canvas,.ln-pair canvas{display:block;width:100%;height:auto;aspect-ratio:1;background:var(--studio,var(--wash))}
+.ln-tile span,.ln-pair figcaption{display:block;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;line-height:1.45;font-size:.84rem;padding:2px}
+.ln-tile[data-match=yes] span{background:var(--gold);color:var(--on-gold,#211e18)}
+.ln-tile[data-match=no] canvas{opacity:.27;filter:grayscale(100%)}
+.ln-tile[data-match=no] span{color:var(--muted)}
+.ln-tile[aria-pressed=true]::after{content:"";pointer-events:none;position:absolute;inset:1px;border:3px solid var(--gold);border-radius:4px}
+.ln-tile.ln-wait canvas{visibility:hidden}
+.ln-info{padding-left:10px;border-left:2px solid var(--frame)}
+.ln-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;touch-action:pan-y pinch-zoom;cursor:grab}
+.ln-pair:active{cursor:grabbing}
+.ln-pair figure{background:var(--wash);border:1px solid var(--frame);border-radius:7px;overflow:hidden}
+.ln-pair figcaption{padding:8px}
+.ln-guess-label{display:inline-block;padding-inline:.4em;color:var(--accent-line);border:1px dashed currentColor;border-radius:4px}
+.ln-pair+label{justify-content:space-between;font-size:.86rem}
+.ln-pair+label input{min-height:44px;flex:1 1 90px;margin:0}
+.ln-pair+label span{width:4ch;text-align:right;font-variant-numeric:tabular-nums}
+.ln-input select{flex:1;padding:5px;min-height:44px;border:1px solid var(--frame);background:var(--paper);font-size:1rem;border-radius:6px}
+.ln-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr));gap:6px}
+.ln-values button{padding:6px}
+.ln-values small{display:block}
+.ln-values [aria-pressed=true]::before{content:"✓ "}
+.ln-kind{min-height:44px;cursor:pointer}
+.ln-kind input{width:20px;height:20px;margin:0 2px}
+.ln-input,.ln-tags{gap:6px}
+.ln-tags button small{white-space:nowrap}
+.ln-board button:focus-visible{outline-offset:-3px}
+@media screen and (max-width:879px){
+  #proofBoard.inspecting .ln-entries{display:none}
+  .ln-board{font-size:.88rem}
+  .ln-body,.ln-tools,.ln-challenge,.ln-visual{gap:8px}
+  .ln-head{margin-bottom:8px;padding-bottom:8px}
+  .ln-head p,.ln-info,.ln-live,.ln-guide{font-size:.82rem}
+  .cases .ln-input [data-clue]{display:flex;flex-wrap:wrap;gap:6px;padding:6px 8px;line-height:1.35}
+  .ln-input [data-clue] b{flex:0 0 4.4em}
+  .ln-input [data-clue] span{flex:1 1 4.6em}
+  .ln-tools{display:contents}
+  .ln-visual{grid-row:3}
+  .ln-challenge{grid-row:4}
+  .ln-contact:not([hidden]){max-width:500px;justify-self:center;width:100%}
+  .ln-custom .ln-visual{grid-row:5}
+  .ln-custom .ln-challenge{grid-row:4}
+  .ln-tags{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+  .ln-board button,.cases .ln-board button{font-size:.83rem;padding:5px}
+  .ln-tile span{font-size:.76rem}
+  .ln-custom .ln-view button{flex:1 1 40%}
+  .ln-custom :is(.ln-head h2,.ln-view button,select){scroll-margin-top:12px}
+}
+@media (min-width:880px){
+  .ln-body{grid-template-columns:minmax(0,43fr) minmax(0,57fr);gap:clamp(18px,2vw,30px)}
+  .ln-case .ln-contact{width:min(100%,clamp(330px,49vh,560px));justify-self:center}
+  .ln-visual .ln-view{width:100%;max-width:500px;justify-self:center}
+  .ln-custom .ln-contact{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .ln-custom .ln-tools{position:sticky;top:74px}
+  .ln-custom :is(.ln-top,.ln-jump){display:none}
+  .ln-case .ln-input [data-clue]{gap:4px 10px;padding:10px 14px}
+}
+@media screen and (forced-colors:active){
+  .ln-board button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-4px}
+  .ln-board button:focus-visible{outline:3px dashed Highlight;outline-offset:1px}
+  .ln-tile canvas,.ln-pair canvas{forced-color-adjust:none}
+  .ln-bars .ln-now{background:CanvasText}
+  .ln-bars .ln-possible{border-style:dashed}
+  .ln-board [data-clue][aria-pressed=true] :is(b,small){color:ButtonText}
+}
+@media print{.ln-board{--chosen:white;--studio:white;--film:white}}
+
+.ln-guide .ln-tally{display:block;margin-bottom:.2em}
+
+.ln-tile.ln-wait::before{content:attr(data-loading);position:absolute;inset:0 0 1.6rem;display:grid;place-items:center;color:var(--muted);font-size:clamp(.7rem,2vw,.86rem);font-weight:normal}
+
+/* Keep the view controls under the pointer when the sheet collapses to four or two. */
+@media screen and (min-width:880px){
+  .cases .cf-sheet.cf-lab:has(.ln-case){min-height:min(880px,calc(100svh - 76px))}
+  .ln-case .ln-contact.ln-four{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,clamp(350px,54svh,448px))}
+}

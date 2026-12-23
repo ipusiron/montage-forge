@@ -1,0 +1,403 @@
+/* Memory exercise · a contact sheet, a developing frame and a proof print. */
+.recall {
+  --rc-ink: #143c3b;
+  --rc-film: #112c2c;
+  --rc-paper: #fffcf3;
+  --rc-board: #ebe6d7;
+  --rc-line: #adae9f;
+  --rc-rule: #737b71;
+  --rc-muted: #495b56;
+  --rc-rust: #9b4025;
+  --rc-brass: #e6b552;
+  --rc-wash: #f7edce;
+  --rc-focus: #a13c19;
+  --rc-shadow: #132d2626;
+  color: var(--rc-ink);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  scroll-margin-top: .75rem;
+}
+.recall *, .recall *::before, .recall *::after { box-sizing: border-box; min-width: 0; }
+.recall :where(h2, p, figure, fieldset, legend, input) { margin: 0; padding: 0; }
+.recall canvas { width: 100%; height: auto; display: block; aspect-ratio: 1; }
+.recall button { min-height: 44px; min-width: min(44px,100%); padding: .6rem .75rem; line-height: 1.35; white-space: normal; overflow-wrap: anywhere; }
+.recall button:not(.primary) { border-color: var(--rc-rule); background-color: var(--rc-paper); color: var(--rc-ink); }
+.recall button[disabled] { opacity: .6; cursor: default; }
+.recall :focus-visible, .recall .rec-option:has(input:focus-visible) { outline: 3px solid var(--rc-focus); outline-offset: 2px; }
+.recall .rec-option:has(input:focus-visible) input { outline: none; }
+.recall .rec-paper {
+  background: var(--rc-paper);
+  border: 1px solid var(--rc-line);
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--rc-shadow);
+  display: grid;
+  gap: 1rem;
+  padding: clamp(.75rem, 2.7vw, 2.25rem);
+}
+.recall .rec-heading { display: grid; gap: .25rem; align-content: start; justify-items: start; }
+.recall .rec-index {
+  color: var(--rc-rust);
+  font: 700 .875rem/1.5 ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+.recall .rec-index::before { content: ""; width: 1.5rem; border-top: 3px double; }
+.recall .rec-title {
+  margin: 0;
+  font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.recall .rec-note { color: var(--rc-muted); font-size: .875rem; line-height: 1.6; }
+.recall .rec-actions { display: flex; flex-wrap: wrap; gap: .625rem; }
+.recall .rec-actions button { flex: 1 1 10rem; font-weight: bold; min-height: 48px; }
+.recall .rec-photo, .recall .rec-print {
+  background: radial-gradient(ellipse at 47% 38%, #fffef6, #e0e1d5 60%, #bbbfad);
+}
+.recall .rec-photo {
+  border: 1px solid var(--rc-rule);
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  border-radius: 4px;
+}
+
+/* The opening illustration is a separate sample, independent of the next face. */
+.recall .rec-entry { padding: 0; gap: 0; }
+.recall .rec-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px 9px 0 0;
+  min-height: clamp(9rem, 34vw, 14rem);
+  background: repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 4px),
+    radial-gradient(ellipse at 45% 50%, #32615b, var(--rc-ink));
+}
+.recall .rec-negatives {
+  position: absolute;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.4%;
+  width: 118%;
+  max-width: 46rem;
+  padding: 1.125rem .5rem;
+  transform: rotate(-8deg);
+  box-shadow: 0 .45rem .7rem #0d192777;
+  background: var(--rc-film);
+}
+.recall .rec-negatives::before, .recall .rec-negatives::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 auto;
+  height: .5rem;
+  background: repeating-linear-gradient(90deg, #dbce9c 0 .63rem, transparent .63rem 1.05rem);
+}
+.recall .rec-negatives::after { inset: auto 0 5px; }
+.recall .rec-print { filter: sepia(.3); border: 2px solid #0e1610; }
+.recall .rec-stamp {
+  position: absolute;
+  right: 5%;
+  bottom: 10%;
+  background: var(--rc-paper);
+  padding: .15rem .75rem;
+  font-size: .875rem;
+  letter-spacing: .12em;
+  font-weight: bold;
+  color: var(--rc-rust);
+  border: 3px double;
+  transform: rotate(6deg);
+  box-shadow: 0 1px 5px var(--rc-shadow);
+}
+.recall .rec-intro, .recall .rec-watch-info, .recall .rec-desk, .recall .rec-record {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+}
+.recall .rec-intro { padding: clamp(1rem, 4vw, 3rem); }
+.recall .rec-watch { max-width: 58rem; margin-inline: auto; }
+.recall .rec-watch .rec-photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 23rem, 48vh);
+  width: min(100%, 25rem, 48dvh);
+}
+.recall .rec-watch .rec-photo canvas + canvas {
+  position: absolute;
+  bottom: .25rem;
+  right: .25rem;
+  width: 28%;
+  background: var(--studio, var(--rc-board));
+  border: 1px solid var(--rc-rule);
+  border-radius: 3px;
+}
+.recall .rec-watch-info { gap: .75rem; }
+.recall .rec-clock, .recall .rec-turn { display: flex; gap: .65rem; align-items: center; }
+.recall .rec-clock progress { flex: 1; height: .875rem; accent-color: var(--rc-rust); }
+.recall .rec-time, .recall .rec-angle { font: 700 1.125rem/1.3 ui-monospace, Consolas, monospace; }
+.recall .rec-time { color: var(--rc-rust); }
+
+/* Each selection is a native radio, including the two ways to defer. */
+.recall .rec-track, .recall .rec-tools { display: grid; gap: .45rem; grid-template-columns: repeat(4,1fr); }
+.recall .rec-track, .recall .rec-option { scroll-margin-block: .75rem; }
+.recall .rec-desk { gap: .625rem; }
+.recall .rec-build .rec-actions { display: grid; grid-template-columns: 1fr 1fr; }
+.recall .rec-build .rec-actions button { padding-inline: .25rem; font-size: .875rem; }
+.recall .rec-track button, .recall .rec-tools button { padding: .3rem .125rem; font-size: .875rem; }
+.recall .rec-track button[data-filled="true"]::before { content: "✓ "; font-weight: bold; }
+.recall .rec-track [aria-current], .recall .rec-tools button[aria-pressed="true"] {
+  background: var(--rc-ink);
+  color: var(--rc-paper);
+  border-color: var(--rc-ink);
+  font-weight: bold;
+}
+.recall .rec-options { border: none; padding: 0; margin: 0; min-inline-size: 0; }
+.recall .rec-options legend { width: 100%; font-size: 1.125rem; line-height: 1.35; font-weight: bold; padding: 0; }
+.recall .rec-samples, .recall .rec-unsure {
+  display: grid;
+  margin-top: .625rem;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .625rem;
+}
+.recall .rec-samples:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.recall .rec-samples:has(.rec-hair) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.recall .rec-option {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  position: relative;
+  border: 1px solid var(--rc-rule);
+  border-radius: 5px;
+  min-height: 46px;
+  padding: .25rem;
+  align-items: center;
+  cursor: pointer;
+  font-size: .875rem;
+}
+.recall .rec-option input[type="radio"] {
+  position: absolute;
+  left: .375rem;
+  top: .375rem;
+  accent-color: var(--rc-ink);
+  width: 1.125rem;
+  height: 1.125rem;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  z-index: 1;
+}
+.recall .rec-option:has(input:checked) {
+  background-color: var(--rc-wash);
+  box-shadow: inset 0 0 0 2px var(--rc-ink);
+  border-color: var(--rc-ink);
+  font-weight: bold;
+}
+.recall .rec-sample { display: grid; place-items: center; overflow: hidden; background: var(--rc-board); }
+.recall .rec-hair { background: var(--studio, var(--rc-board)); }
+.recall .rec-cut {
+  aspect-ratio: 1;
+  background: url("assets/haircuts.png") no-repeat;
+}
+.recall .rec-sample :is(canvas, .rec-cut) { width: min(100%, 5.75rem); }
+.recall .rec-beard canvas { transform: scale(2.95) translateY(-19%); }
+.recall .rec-magnify { display: block; margin: .25rem 0 .5rem auto; }
+.recall .rec-samples.large-samples:has(.rec-sample) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.recall .large-samples .rec-sample :is(canvas, .rec-cut) { width: min(100%, 14rem); }
+.recall .rec-mark canvas { transform: scale(2.03) translateY(-10%); }
+.recall .rec-glasses canvas { transform: scale(1.6); }
+.recall .rec-option-name { text-align: center; line-height: 1.4; padding: .25rem .1rem .125rem; }
+.recall .rec-unsure { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem),1fr)); }
+.recall .rec-unsure .rec-option { display: flex; padding: .4rem .5rem .4rem 2rem; }
+.recall .rec-unsure .rec-option-name { text-align: left; padding: 0; }
+.recall .rec-unsure input[type="radio"] { top: calc(50% - .5625rem); }
+.recall .rec-confidence { border: none; min-inline-size: 0; }
+.recall .rec-confidence legend { font-size: .9375rem; font-weight: bold; }
+.recall .rec-levels {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .5rem;
+  margin-top: .5rem;
+}
+.recall .rec-levels .rec-option {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  column-gap: .375rem;
+  text-align: center;
+}
+.recall .rec-levels input[type="radio"] { position: static; flex: none; }
+.recall .rec-levels span { max-width: 100%; }
+@container (max-width: 20rem) {
+  .recall .rec-levels .rec-option { flex-direction: column; }
+}
+@container (max-width: 16rem) {
+  .recall .rec-levels .rec-option { grid-column: 1 / -1; flex-direction: row; }
+}
+.recall .rec-answer-list .rec-note { display: block; font-weight: normal; }
+.recall .rec-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 6rem) 1fr;
+  gap: .875rem;
+  font-size: .875rem;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--rc-line);
+}
+.recall .rec-preview.rec-notebook{grid-template-columns:minmax(0,1fr);gap:.7rem}
+.recall .rec-notebook strong{color:var(--rust);font-size:1.1rem}
+.recall .rec-answer-list{margin:0}
+.recall .rec-answer-list>div{display:flex;align-items:center;justify-content:space-between;gap:.75rem;border-bottom:1px solid var(--rc-line);padding:.8rem .5rem}
+.recall .rec-answer-list dd{margin:0;text-align:end;font-weight:bold}
+.recall .rec-answer-list .active-part{background:var(--rc-wash);box-shadow:inset 3px 0 var(--rc-brass)}
+.recall .rec-preview p, .recall .rec-assumed {
+  padding: .5rem .75rem;
+  border-left: 5px solid var(--rc-brass);
+  background-color: var(--rc-wash);
+  color: var(--rc-ink);
+}
+
+/* The comparison shows what was reported alongside the image the report produced. */
+.recall .rec-viewer { display: grid; gap: .625rem; align-content: start; }
+.recall .rec-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.recall .rec-pair figure { margin: 0; display: grid; grid-template-rows: 1fr auto; }
+.recall .rec-pair figcaption {
+  display: grid;
+  align-items: center;
+  padding: .4rem .25rem;
+  background-color: var(--rc-ink);
+  border-radius: 5px 5px 0 0;
+  color: var(--rc-paper);
+  font-size: .875rem;
+  text-align: center;
+  font-weight: bold;
+}
+.recall .rec-pair figure + figure figcaption { color: var(--rc-ink); background-color: var(--rc-brass); }
+.recall .rec-pair .rec-photo { border-radius: 0 0 4px 4px; }
+.recall .rec-pair canvas { touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.recall .rec-pair canvas:active { cursor: grabbing; }
+.recall .rec-turn input[type="range"] {
+  margin: 0;
+  flex: 1;
+  height: 44px;
+  accent-color: var(--rc-rust);
+  cursor: pointer;
+  font-size: 1rem;
+}
+.recall .rec-angle { min-width: 3.5em; text-align: right; }
+.recall .rec-ledger {
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: .875rem;
+  width: 100%;
+  color: var(--rc-ink);
+}
+.recall .rec-ledger :is(td,th) { padding: .55rem .2rem; border-bottom: 1px solid var(--rc-line); text-align: left; }
+.recall .rec-ledger thead th { background-color: var(--rc-board); }
+.recall .rec-ledger th:first-child { width: 21%; }
+.recall .rec-ledger th:nth-child(3) { width: 31%; }
+.recall .rec-ledger th:last-child { width: 21%; }
+.recall .rec-ledger td:last-child { font-weight: bold; }
+.recall .rec-match td:last-child { background-color: #e4ede3; }
+.recall .rec-diff td:last-child { background-color: #faecdf; color: var(--rc-rust); }
+.recall .rec-open td:last-child { background: repeating-linear-gradient(-45deg,var(--rc-board) 0 1px,transparent 1px 5px); }
+.recall .rec-report {
+  display: grid;
+  gap: .5rem;
+  padding: .75rem;
+  background: var(--rc-wash);
+  border-left: .3rem solid var(--rc-brass);
+  font-size: .9375rem;
+}
+.recall .rec-report h3 { margin: 0; font-size: 1.0625rem; }
+.recall .rec-report > div { border-top: 1px solid var(--rc-line); padding-top: .5rem; }
+.recall .rec-score { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.recall .rec-score span { font-variant-numeric: tabular-nums; font-weight: bold; }
+.recall .rec-misses { color: var(--rc-rust); }
+.recall .rec-experiment, .recall .rec-insight {
+  display: grid;
+  gap: .45rem;
+  padding: .8rem;
+  border: 1px dashed var(--rc-rule);
+  border-radius: 5px;
+}
+.recall .rec-experiment p, .recall .rec-insight { font-size: .9375rem; }
+.recall .rec-assumed { border-color: var(--rc-brass); }
+
+@media (min-width: 34rem) {
+  .recall .rec-desk { gap: 1rem; }
+  .recall .rec-samples, .recall .rec-samples:has(.rec-hair) { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .recall .rec-sample :is(canvas, .rec-cut) { width: min(100%, 7.5rem); }
+  .recall .rec-build .rec-actions button { font-size: 1rem; }
+  .recall .rec-ledger :is(td, th) { padding-inline: .5rem; }
+  .recall .rec-heading { gap: .65rem; }
+  .recall .rec-watch { grid-template-columns: 1.2fr 1fr; align-items: center; }
+}
+@media (min-width: 48rem) {
+  .recall .rec-entry { grid-template-columns: 42% 1fr; }
+  .recall .rec-art { border-radius: 9px 0 0 9px; min-height: 25rem; }
+  .recall .rec-negatives { width: 130%; transform: rotate(-14deg); }
+  .recall .rec-stamp { bottom: 12%; right: 9%; font-size: 1rem; }
+  .recall .rec-build { grid-template-columns: 32% 1fr; gap: 2rem; }
+  .recall .rec-preview {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: 1fr;
+    padding: 0;
+    border: 0;
+    align-content: start;
+  }
+  .recall .rec-watch-info { gap: 1.5rem; }
+  .recall .rec-pair { gap: 1rem; }
+}
+@media (min-width: 57rem) {
+  .recall .rec-results { grid-template-columns: 1.2fr 1fr; gap: 1.75rem; }
+  .recall .rec-results .rec-heading { grid-column: 1 / -1; }
+  .recall .rec-record { align-content: start; gap: .75rem; }
+  .recall .rec-ledger, .recall .rec-ledger + p, .recall .rec-report { order: -1; }
+}
+@media (hover: hover) {
+  .recall button:not([disabled]):hover, .recall .rec-option:hover { box-shadow: inset 0 0 0 2px var(--rc-rust); }
+}
+@media (forced-colors: active) {
+  .recall .rec-track [aria-current], .recall .rec-tools [aria-pressed="true"], .recall .rec-option:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .recall .rec-option:has(input:focus-visible), .recall :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+}
+
+.recall .rec-samples:has(> :last-child:nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:760px){
+  .recall .rec-samples:has(> :last-child:nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+
+.recall .rec-samples:has(> :last-child:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.recall .rec-samples:has(> :last-child:nth-child(7)) .rec-option-name{overflow-wrap:anywhere;font-size:.84rem}
+@media(min-width:600px){
+  .recall .rec-samples:has(> :last-child:nth-child(7)){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* Keep the first answer in sight beside the twelve hair examples. */
+@media(min-width:48rem) and (min-height:32rem){
+  .recall .rec-preview.rec-notebook{position:sticky;top:.75rem;align-self:start}
+  .recall .rec-samples:not(.large-samples) .rec-hair .rec-cut{width:min(100%,clamp(5.25rem,11svh,7.5rem))}
+}
+.recall .rec-tools{display:flex;align-items:stretch;gap:.35rem;flex-wrap:wrap;margin:.25rem 0 .5rem}
+.recall .rec-tools button{margin:0;flex:1 1 7.5rem;min-height:44px;font-size:.88rem;padding:.3rem}
+.recall .rec-tools .rec-skip{color:var(--rc-ink,inherit);background:transparent}
+
+.recall .rec-shortcuts{display:flex;gap:6px;flex-wrap:wrap}
+.recall .rec-shortcuts button{min-height:44px;font-size:.88rem;padding:6px 9px}
+@media(min-width:57rem){
+  .recall .rec-results .rec-heading{grid-template-columns:minmax(0,1fr) auto}
+  .recall .rec-shortcuts{grid-column:2;grid-row:1 / span 2;align-self:center}
+}
+/* Keep confidence and Next within reach when the seven glasses appear. */
+@media(max-width:599px){
+  .recall .rec-desk:has(.rec-glasses){gap:6px}
+  .recall .rec-sample.rec-glasses canvas{width:min(100%,clamp(72px,11svh,92px))}
+}

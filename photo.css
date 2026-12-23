@@ -1,0 +1,146 @@
+/* Photo tracing and the optional, session-only desk reference. */
+#photoEntry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}
+#fromPhoto{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--rust);font-size:.92rem}
+#photoEntry small{flex:1 1 130px}
+#dialog:has(.photoTool){width:min(94vw,910px);max-width:calc(100% - 10px);max-height:96dvh}
+#dialog:has(.photoTool #photoIntro:not([hidden])){width:min(94vw,540px)}
+#dialog:has(.photoTool) .dialogHead{z-index:3}
+#dialog:has(.photoTool) .dialogBody{grid-template-columns:minmax(0,1fr);padding:0}
+.photoTool{display:grid;grid-template-columns:minmax(0,1fr);padding:14px 18px 16px;gap:11px;line-height:1.48}
+.photoTool *{min-width:0}
+#photoIntro{text-align:center;border:1px dashed var(--frame);background:var(--wash);border-radius:10px;padding:20px 12px}
+#photoIntro svg{width:104px;color:var(--rust)}
+#photoIntro p{margin:6px auto 0;text-wrap:pretty}
+#photoIntro h3{font-size:1.2rem;color:var(--ink)}
+.photoChoose,.photoHead,.photoTools,#photoFinish,.photoAdjust{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.photoChoose button{flex:1 1 auto}
+.photoChoose span{text-align:center;flex:1 1 auto}
+#dialog .importPrivacy{border-inline-start:3px solid var(--rust);padding:3px 10px;line-height:1.42}
+#dialog .importPrivacy p{margin:0}
+#dialog .importDraftOptions summary{display:list-item;cursor:pointer;padding:10px 0;min-height:44px;font-size:.88rem;color:var(--rust)}
+#dialog .importDraftOptions button{margin:6px 0;font-size:.88rem;max-width:100%;white-space:normal}
+#dialog .importPrivacy p+p{margin-top:5px;color:var(--ink)}
+#photoFinish #applyPolicy{flex:1 0 100%;margin:0}
+@media(max-height:680px),(max-width:400px){
+  #dialog :is(#photoIntro,#scanIntro){padding:8px 10px}
+  #dialog :is(#photoIntro,#scanIntro) svg{width:60px;height:48px}
+}
+@media(forced-colors:active){#dialog .importPrivacy{border-color:CanvasText}}
+#photoInfo:empty{display:none}
+#photoInfo,#photoError,#photoHelp{font-size:.89rem}
+#photoInfo{border-left:3px solid var(--gold);background:var(--wash);padding:6px 10px}
+#photoError{background:#ffe6d4;color:#762b16;padding:10px;border-radius:6px}
+.photoJump{display:none}
+#photoEdit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.photoHead{margin-bottom:7px}
+.photoHead h3{flex:1 1 auto;line-height:1.36}
+.photoTool button:not(.primary){padding:5px 9px;font-size:.86rem}
+.photoTool button:not([data-landmark]){min-width:44px}
+.photoTool button[aria-pressed=true]:not([data-landmark]){color:var(--on-gold,#221d16);background:var(--gold);border-color:var(--gold)}
+#photoBoard,.photoResult,.photoOverlay>div{position:relative;isolation:isolate;width:min(100%,max(240px,calc(96dvh - 484px)));aspect-ratio:1;
+  border-radius:8px;background:var(--studio,#e3e6df);overflow:hidden;margin:auto}
+#photoBoard{background:#101214;touch-action:pinch-zoom;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#photoPaper,#photoModel,.photoOverlay canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#photoBoard button[data-landmark]{position:absolute;transform:translate(-50%,-50%);cursor:move;touch-action:none;
+  display:grid;place-items:center;padding:0;min-height:0;min-width:0;width:28px;height:28px;
+  border:none;border-radius:50%;background:transparent;box-shadow:none}
+#photoBoard [data-landmark]::after{content:"";display:block;width:10px;height:10px;border-radius:50%;box-sizing:border-box;
+  border:2px solid white;background:#1a5158;box-shadow:0 0 0 1.5px #102b2f,0 2px 5px #0006}
+#photoBoard [data-landmark][aria-pressed=true]{z-index:1}
+#photoBoard [data-landmark][aria-pressed=true]::after{width:17px;height:17px;background:transparent;
+  border:3px solid #ffce72;box-shadow:0 0 0 2px #31281c,inset 0 0 0 1px #0007}
+#photoBoard [data-landmark]:focus-visible{outline:2px dashed white;outline-offset:-2px}
+#photoHelp{margin-top:7px;color:var(--muted)}
+.photoAdjust,.photoTools{margin:8px 0}
+.photoAdjust label,.photoTools select{flex:1;font-size:.84rem}
+.photoTool select{background:var(--wash);border:1px solid var(--frame);min-height:44px;padding:4px;border-radius:6px;width:100%}
+.photoAdjust select{display:block;margin-top:4px}
+#photoFinish{padding-top:10px;border-top:1px solid var(--line);justify-content:space-between}
+#photoFinish label{font-size:.89rem}
+#photoFinish button{min-width:min(42%,275px)}
+#photoFinish input{flex:none}
+#ground:has(#photoRef){display:grid;grid-template-columns:32% minmax(0,1fr);align-items:center}
+#photoRef{z-index:2;display:grid;padding:5px;gap:5px;align-content:center;min-width:0;grid-template-columns:minmax(0,1fr)}
+#photoRef button{padding:4px;font-size:.81rem;border-color:var(--frame)}
+#photoCompare span{display:block;font-size:.92em;line-height:1.3}
+#photoRef canvas{display:block;width:100%;max-height:24svh;object-fit:contain;margin:0 auto 5px}
+#ground:has(#photoRef) .technical,#ground:has(#photoRef) .meter{display:none}
+#ground:has(.dual) #photoRef,#ground:has(.overlap) #photoRef,.dentalFocus #photoRef{display:none}
+#ground:has(#photoRef):is(:has(.dual),:has(.overlap)),.dentalFocus #ground:has(#photoRef){display:block}
+#dialog:has(.photoOverlay){max-height:96dvh}
+#dialog:has(.photoOverlay) .dialogBody{padding:10px 12px;grid-template-columns:minmax(0,1fr)}
+#overlayIntro{line-height:1.35;font-size:.91rem;margin-top:5px}
+.photoOverlay>div{width:min(100%,55dvh,max(154px,calc(96dvh - 336px)));margin:6px auto}
+.photoOverlay:has(#profileAdjust:not([hidden]))>div{width:min(100%,55dvh,max(154px,calc(96dvh - 390px)))}
+#profileAdjust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:7px}
+#profileAdjust div{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center}
+#profileAdjust button{font-size:1.2rem;padding:0;min-height:44px}
+#profileAdjust [aria-disabled=true],.overlayActions [aria-disabled=true]{opacity:.48;cursor:default}
+.overlayActions{display:flex;gap:6px}
+.overlayActions button:not(#photoResume){flex:none}
+#profileAdjust output{font-size:.88rem;text-align:center;font-weight:bold;line-height:1.3}
+@media(max-width:410px){
+  #dialog:has(.photoOverlay) .dialogHead{padding:5px 10px}
+  #dialog:has(.photoOverlay) h2{font-size:1rem}
+  #dialog:has(.photoOverlay) .dialogBody{padding-inline:8px}
+  #profileAdjust output{font-size:.79rem;padding-inline:1px;text-wrap:balance}
+  .overlayActions button{font-size:.8rem;padding-inline:5px}
+  #overlayIntro{font-size:.84rem}
+}
+.photoOverlay label{display:flex;justify-content:space-between}
+.dialogBody .photoOverlay #photoFade{border:0;padding:0;margin:0}
+#photoResume{width:100%}
+@media(max-width:719px){
+  .photoJump{display:flex;width:100%;justify-content:center;align-items:center;gap:10px}
+  #photoDown canvas{background:var(--wash);width:48px;height:48px;border-radius:5px}
+  #photoUp{margin-top:8px}
+  #photoEdit section,#photoInfo{scroll-margin-top:64px}
+  #photoEdit{grid-template-columns:minmax(0,1fr);gap:10px}
+  #photoEdit>section+section{border-top:1px solid var(--line);padding-top:10px}
+  #photoBoard,.photoResult{width:min(100%,380px)}
+  .photoTool{padding:10px;gap:8px}
+  #photoFinish button,.photoChoose span{flex-basis:100%}
+  .photoHead{gap:4px}
+  .photoHead h3{font-size:.93rem}
+  .photoTool button:not(.primary){font-size:.82rem;padding:4px 7px}
+  .photoHead button{flex:1 1 auto}
+  #dialog:has(.photoTool) .dialogHead{padding:5px 10px}
+  #dialog:has(.photoTool) h2{font-size:1.1rem}
+  #photoRef button{font-size:.73rem;padding:2px}
+  #photoRef canvas{max-height:12svh}
+  #photoRef{padding:2px;gap:2px}
+}
+@media(max-width:410px){
+  #photoEntry small{display:none}
+  #fromPhoto{width:100%}
+  .photoAdjust label{font-size:.78rem}
+  #photoInfo,#photoHelp{font-size:.83rem}
+}
+@media(forced-colors:active){
+  #photoBoard,.photoResult,.photoOverlay canvas,#photoRef canvas{forced-color-adjust:none}
+  #photoBoard [data-landmark]:focus-visible{outline-color:white}
+  .photoTool button[aria-pressed=true]:not([data-landmark]){border:3px solid Highlight}
+}
+@media print{#photoRef,.photoTool,.photoOverlay{display:none!important}}
+
+#photoViews,.overlayViews{display:flex;flex-wrap:wrap;gap:6px;scroll-margin-top:70px}
+#photoViews button,.overlayViews button{flex:auto}
+#photoViews button[aria-pressed=true],.overlayViews button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.photoTool #profileDir{width:auto;max-width:100%;font-size:.88rem}
+.photoTool:has(#photoViews:not([hidden])){gap:8px}
+
+@media(min-width:720px) and (max-height:760px){
+  #dialog:has(#photoViews:not([hidden])) .dialogHead{padding-block:4px}
+  .photoTool:has(#photoViews:not([hidden])){padding-block:8px;gap:6px}
+  .photoAdjust{margin-block:5px}
+  #profileReadings{line-height:1.34}
+  #photoFinish{padding-top:6px;gap:5px}
+}
+@media(max-width:719px){
+  #photoViews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #photoViews:has(#profileTab[hidden]) #photoFrontTab{grid-column:1/-1}
+  #photoViews:has(#scanBack[hidden]):has(#profileTab:not([hidden])) #removeProfile{grid-column:1/-1;border:none;background:transparent;min-height:36px;color:var(--muted)}
+}
+@media(forced-colors:active){
+  #photoViews button[aria-pressed=true],.overlayViews button[aria-pressed=true]{border:3px solid Highlight}
+}

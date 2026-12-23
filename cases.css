@@ -1,0 +1,400 @@
+/* Witness files. The parent supplies type, primary buttons and the page frame. */
+.cases {
+  --cf-ink: #143c3b;
+  --cf-rust: #93371e;
+  --cf-paper: #fffcf3;
+  --cf-rule: #adae9f;
+  --cf-brass: #e6b552;
+  --cf-text: #233c39;
+  --cf-muted: #485e57;
+  color: var(--cf-text);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.cases [hidden] { display: none !important; }
+.cases :where(p,h2,figure,dl,dd) { margin: 0; }
+.cases :where(div,label,button,span,canvas,input) { min-width: 0; }
+.cases button {
+  min-height: 44px;
+  min-width: 44px;
+  white-space: normal;
+  line-height: 1.4;
+  padding: .55rem .75rem;
+  font-weight: 650;
+  border-color: #64786f;
+}
+.cases button[aria-pressed="true"] {
+  background: var(--cf-ink);
+  border-color: var(--cf-ink);
+  color: var(--cf-paper);
+  box-shadow: inset 0 -3px var(--cf-brass);
+}
+.cases :is(button,input,summary):focus-visible, .cases .cf-title:focus-visible {
+  outline: 3px solid var(--cf-rust);
+  outline-offset: 2px;
+}
+.cases .cf-index, .cases .cf-foot, .cases .cf-presets,
+.cases .cf-rotator, .cases .cf-views, .cases .cf-tools {
+  display: flex;
+  gap: .5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.cases .cf-index { margin-bottom: .625rem; }
+.cases .cf-index button {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 7rem;
+  align-self: stretch;
+  padding: .65rem .5rem;
+}
+.cases .cf-index button span {
+  flex: none;
+  white-space: nowrap;
+  font: bold .95rem/1.35 'Courier New', monospace;
+  color: var(--cf-rust);
+}
+.cases .cf-index button { text-wrap: balance; }
+.cases .cf-index button[aria-pressed=true] span { color: #f1c778; }
+.cases .cf-foot {
+  margin-top: .65rem;
+  justify-content: space-between;
+}
+.cases .cf-sheet {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(.7rem, 2vw, 1.4rem);
+  border-radius: 8px;
+  border: 1px solid var(--cf-rule);
+  box-shadow: 0 3px 0 #5d523621;
+  background: var(--cf-paper);
+  scroll-margin-block-start: 1rem;
+}
+.cases .cf-notes, .cases .cf-actions, .cases .cf-stage, .cases .cf-choices,
+.cases .cf-task, .cases .cf-decision {
+  display: grid;
+  align-content: start;
+  gap: .7rem;
+}
+.cases .cf-note {
+  padding: .55rem .8rem;
+  color: #283e39;
+  border-left: 3px solid var(--cf-rust);
+  background: #f4efdd;
+}
+.cases .cf-note b {
+  font-size: .875rem;
+  letter-spacing: .045em;
+  color: var(--cf-rust);
+}
+.cases .cf-note p {
+  font-family: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  margin: .14rem 0 0;
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+.cases .cf-actions { align-self: start; }
+.cases .cf-title {
+  font-family: Georgia, 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+  font-size: clamp(1.15rem, 2.1vw, 1.45rem);
+  line-height: 1.4;
+  color: var(--cf-ink);
+}
+.cases .cf-back {
+  justify-self: start;
+  padding-inline: .5rem;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+  border-color: transparent;
+  background: transparent;
+  color: var(--cf-ink);
+  box-shadow: none;
+}
+.cases .cf-hint, .cases .cf-legend {
+  color: var(--cf-rust);
+  font-weight: 650;
+}
+.cases :is(.cf-decision,.cf-hint,.cf-edit,.cf-title,.cf-chin input) { scroll-margin-block: 12px; }
+.cases .cf-hint:empty:not([style]) { position: absolute; }
+.cases .cf-hint[style]:empty { margin: 0; }
+.cases .cf-hint:not(:empty) {
+  border-inline-start: 3px solid var(--cf-rust);
+  padding: .45rem .65rem;
+  background: #f9ecdc;
+}
+.cases .cf-film {
+  display: grid;
+  gap: clamp(.3rem, .8vw, .65rem);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  padding: clamp(.5rem,1.4vw,1rem) clamp(.35rem,1vw,.8rem) .3rem;
+  background: #173734;
+  border: 1px solid #122c29;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 2px #43605a, 0 3px 8px #122c2926;
+}
+.cases .cf-print {
+  overflow: hidden;
+  position: relative;
+  border-radius: 2px;
+  background: radial-gradient(ellipse at 44% 42%, #fffef3 20%, #dddccd 75%, #c3c5b4);
+}
+.cases .cf-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px #272c2547, inset 0 0 .85rem #2737291a;
+  pointer-events: none;
+}
+.cases .cf-film figcaption {
+  font: 700 1rem/1.65 'Courier New',monospace;
+  color: #ffedbe;
+  text-align: center;
+  letter-spacing: .075em;
+  position: relative;
+}
+.cases .cf-film figcaption::before, .cases .cf-film figcaption::after {
+  content: "";
+  position: absolute;
+  top: 40%;
+  width: 19%;
+  height: 6px;
+  background: repeating-linear-gradient(to right, #d5c8a5 0 6px, transparent 6px 10px);
+}
+.cases .cf-film figcaption::before { left: 1%; }
+.cases .cf-film figcaption::after { right: 1%; }
+.cases canvas, .cases .cf-plan { display: block; width: 100%; height: auto; }
+.cases .cf-drag {
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cases .cf-drag:active { cursor: grabbing; }
+.cases .cf-stage { gap: .6rem; }
+.cases .cf-rotator, .cases .cf-tools { justify-content: center; }
+.cases .cf-presets { flex: 1 1 auto; }
+.cases .cf-presets button, .cases .cf-views button { flex: 1 1 auto; padding-inline: .45rem; }
+.cases .cf-yaw, .cases .cf-slider {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+}
+.cases .cf-yaw { flex: 1.6 1 12rem; }
+.cases .cf-yaw span {
+  font: bold 1rem/1.2 'Courier New',monospace;
+  text-align: right;
+  min-width: 5ch;
+}
+.cases .cf-chin {
+  display: block;
+  margin-top: .5rem;
+  padding: .4rem .7rem 0;
+  border-radius: 5px 5px 0 0;
+  background: #f4efdd;
+  color: var(--cf-rust);
+  font-weight: bold;
+}
+.cases .cf-draft {
+  padding: 0 .7rem .5rem;
+  border-radius: 0 0 5px 5px;
+  background: #f4efdd;
+  font-size: .95rem;
+}
+.cases input[type=range] {
+  flex: 1;
+  margin: 0;
+  min-height: 44px;
+  max-width: 100%;
+  cursor: pointer;
+  accent-color: var(--cf-rust);
+}
+.cases .cf-caption { flex: 1 1 8rem; }
+.cases .cf-caption, .cases details { font-size: .9rem; color: var(--cf-muted); }
+.cases details { border-top: 1px solid var(--cf-rule); }
+.cases summary { min-height: 44px; padding: .68rem .1rem; cursor: pointer; font-weight: 650; }
+.cases .cf-desk {
+  width: 100%;
+  max-width: 38rem;
+  justify-self: center;
+}
+.cases .cf-plan {
+  font-family: Meiryo,'Yu Gothic', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  border-radius: 5px;
+}
+.cases .cf-window {
+  position: relative;
+  isolation: isolate;
+  border-radius: 5px;
+  border: 1px solid #607a72;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+}
+.cases .cf-model {
+  background-color: #dce5db;
+  background-image:
+    linear-gradient(90deg,#aabca95c 1px,transparent 1px),
+    linear-gradient(#aabca95c 1px,transparent 1px);
+  background-size: 24px 24px;
+}
+.cases .cf-window canvas { width: 78%; max-width: 24rem; }
+.cases .cf-station {
+  background:
+    linear-gradient(90deg,#3d554326,transparent 67%,#3d554349),
+    linear-gradient(transparent 44%,#947446 44% 45%,#285952 45% 53%,#947446 53% 54%,transparent 54%),
+    linear-gradient(90deg, #adad9a 1px, transparent 1px) 0 0/52px 100%,
+    linear-gradient(#adad9a 1px, transparent 1px) 0 0/100% 26px,
+    #ece9d9;
+}
+.cases .cf-pillar {
+  position: absolute;
+  inset: 0 55% 0 0;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(90deg,transparent 88%,#978c726b 88%,#5a544568 99%,#544e42 99%),
+    linear-gradient(transparent 73%, #514731 73% 74%, transparent 74%),
+    repeating-linear-gradient(132deg, transparent 0 12px, #684123 12px 24px) 0 100%/100% 26% no-repeat,
+    linear-gradient(to bottom, #cbc0aa 73%,#e5b65d 73%);
+  box-shadow: 8px 0 12px #17170d32;
+  color: #fffdf0;
+}
+.cases .cf-pillar span {
+  padding: .25rem .8rem;
+  margin-right: 12%;
+  background: var(--cf-ink);
+  border: 2px solid #f3edd8;
+  border-radius: 3px;
+  font-weight: 700;
+}
+.cases .cf-badge {
+  position: absolute;
+  inset: auto auto 0 0;
+  background: #143c3bf5;
+  color: white;
+  padding: .2rem .65rem;
+  font-size: .875rem;
+}
+.cases .cf-model .cf-badge { background: var(--cf-rust); }
+@media (min-width: 42rem) {
+  .cases .cf-index { width: fit-content; }
+  .cases .cf-index button { flex-basis: auto; padding-inline: 1.35rem; gap: .8rem; }
+}
+@media (max-width: 25rem) {
+  .cases .cf-index button { gap: .3rem; padding-inline: .35rem; font-size: .9rem; }
+  .cases .cf-tools button, .cases .cf-foot button { font-size: .875rem; padding-inline: .45rem; }
+  .cases .cf-sheet { gap: .75rem; }
+  .cases .cf-stage, .cases .cf-rotator { gap: .4rem; }
+  .cases .cf-note { padding: .45rem .65rem; }
+  .cases .cf-note p { font-size: 1rem; }
+}
+@media (min-width: 54rem) {
+  .cases .cf-sheet {
+    grid-template-columns: minmax(0,1.95fr) minmax(17rem,1fr);
+    grid-template-rows: auto 1fr;
+    gap: 1.25rem clamp(1rem,2.25vw,1.8rem);
+  }
+  .cases .cf-stage { grid-area: 1 / 1 / 3 / 2; }
+  .cases .cf-notes, .cases .cf-actions { grid-column: 2; }
+  .cases .cf-note { padding: .8rem 1rem; }
+}
+@media (forced-colors:active) {
+  .cases button[aria-pressed=true] { outline: 2px solid Highlight; outline-offset: -5px; }
+  .cases .cf-plan, .cases .cf-film, .cases .cf-window { forced-color-adjust: none; }
+}
+@media print {
+  .cases .cf-sheet { box-shadow: none; }
+  .cases .cf-film, .cases .cf-window, .cases .cf-plan { print-color-adjust: exact; }
+}
+/* The shift log comes first. On phones the required action precedes optional viewing tools. */
+.cases .cf-mast,.cases .cf-name,.cases .cf-line {display:flex;align-items:center}
+.cases .cf-mast{justify-content:space-between;flex-wrap:wrap;gap:.65rem;margin:0 0 .75rem}
+.cases .cf-name{gap:.62rem;color:var(--cf-ink)}
+.cases .cf-name svg{flex:none;color:var(--cf-rust)}
+.cases .cf-name small,.cases .cf-name strong{display:block}
+.cases .cf-name small{font-size:.8rem;font-weight:650;letter-spacing:.05em}
+.cases .cf-name strong{font:700 clamp(1.1rem,2vw,1.38rem)/1.34 Georgia,'Yu Mincho',serif}
+.cases .cf-index {margin:0}
+.cases .cf-sheet{border-top:4px solid var(--cf-ink)}
+.cases .cf-line{justify-content:space-between;gap:.5rem;color:var(--cf-rust);font-size:.84rem;font-weight:700}
+.cases .cf-line span+span{white-space:nowrap;font:700 .85rem/1.2 Consolas,monospace}
+.cases .cf-direction{border:1px solid #d4dece;background:#e6efe8;color:#163c39;padding:.55rem .75rem;border-radius:5px;font-weight:600}
+.cases .cf-direction strong{display:inline-block;margin-right:.5rem;color:#fff;background:#25534a;padding:.05rem .35rem;font-size:.8rem;border-radius:3px}
+.cases .cf-scene,.cases .cf-note p,.cases .cf-direction,.cases .cf-hint,.cases .cf-result{line-height:1.55}
+.cases .cf-summary{padding:.8rem;border:1px dashed #987950;border-radius:6px;background:#f7f1df;display:grid;gap:.4rem}
+.cases .cf-summary strong{color:var(--cf-rust)}
+.cases .cf-optional,.cases .cf-handoff{display:grid;gap:.6rem;align-content:start;min-width:0}
+.cases .cf-current,.cases .cf-disclaimer,.cases .cf-legend{font-size:.9rem;color:var(--cf-ink);font-weight:600}
+.cases .cf-disclaimer{background:#f4efdd;padding:.3rem .55rem}
+.cases .cf-film figcaption:has(.cf-pick)::before,.cases .cf-film figcaption:has(.cf-pick)::after{display:none}
+.cases .cf-pick{width:100%;margin:.35rem 0 .08rem;border-radius:4px;font-size:1.05rem;letter-spacing:.04em;padding:.35rem}
+.cases .cf-pick::before{content:'□ ';font-family:system-ui,sans-serif}
+.cases .cf-pick[aria-pressed=true]::before{content:'✓ '}
+.cases .cf-pick[aria-pressed=true]{color:#102e2d;background:#ffdc91;border-color:#ffdc91;box-shadow:none}
+.cases .cf-pick:focus-visible{outline-color:#fff;outline-offset:1px}
+.cases .cf-selected .cf-print::after{box-shadow:inset 0 0 0 3px #ad3b17,inset 0 0 0 5px #ffe194}
+.cases .cf-film:has(.cf-pick) .cf-print{cursor:pointer}
+.cases .cf-actions button.primary{font-size:1.04rem;padding:.75rem .6rem}
+.cases .cf-decision .cf-choices button,.cases .cf-decision>button:not(.primary){background:#fff5d8;border-color:#9c7548}
+.cases .cf-decision .cf-choices button::before,.cases .cf-decision>button:not(.primary)::before{content:'○　';color:var(--cf-rust)}
+.cases .cf-chin{border:2px solid #b8843c;border-bottom:0}
+.cases .cf-draft{border:2px solid #b8843c;border-top:0;line-height:1.45}
+.cases .cf-foot button{background:transparent;font-size:.88rem}
+@media(min-width:54rem){
+  .cases .cf-sheet{gap:.95rem clamp(1rem,2vw,1.65rem);grid-template-columns:minmax(0,1.66fr) minmax(19rem,1fr)}
+  .cases .cf-visual{grid-area:1/1/3/2;display:grid;align-content:start;gap:.75rem}
+  .cases .cf-visual .cf-stage{grid-area:auto}
+  .cases .cf-notes{grid-area:1/2/2/3;gap:.6rem}
+  .cases .cf-actions{grid-area:2/2/3/3}
+  .cases .cf-desk{max-width:35rem}
+  .cases .cf-note{padding:.65rem .85rem}
+}
+@media(max-width:53.99rem){
+  .cases .cf-mast{gap:.45rem;margin-bottom:.55rem}
+  .cases .cf-index{width:100%}
+  .cases .cf-visual{display:contents}
+  .cases .cf-optional{order:1;border-top:1px solid var(--cf-rule);padding-top:.6rem}
+  .cases .cf-note p{display:inline;font-size:1rem}
+  .cases .cf-note b{margin-right:.55rem}
+  .cases .cf-sheet,.cases .cf-notes,.cases .cf-task,.cases .cf-actions,.cases .cf-decision,.cases .cf-choices{gap:.55rem}
+  .cases .cf-window canvas{max-width:14rem}
+  .cases .cf-desk{max-width:26rem}
+}
+@media(max-width:29rem){
+  .cases .cf-name svg{width:26px;height:27px}
+  .cases .cf-name{gap:.5rem}
+  .cases .cf-name strong{font-size:1.04rem}
+  .cases .cf-name small{font-size:.74rem}
+  .cases .cf-index button{padding:.43rem .24rem;font-size:.85rem}
+  .cases .cf-note,.cases .cf-direction{padding:.38rem .52rem}
+  .cases .cf-scene,.cases .cf-direction,.cases .cf-note p,.cases .cf-result{font-size:.94rem;line-height:1.5}
+  .cases .cf-title{font-size:1.12rem}
+  .cases .cf-line{font-size:.8rem}
+  .cases .cf-actions button.primary{font-size:.96rem}
+  .cases .cf-current{font-size:.84rem;min-height:2.95em}
+  .cases .cf-window canvas{max-width:11.5rem}
+  .cases .cf-file:has(.cf-summary) .cf-plan{max-width:14rem;justify-self:center}
+}
+@media(hover:hover){
+  .cases button:not(:disabled,[aria-pressed=true]):hover{border-color:#984625;box-shadow:inset 0 0 0 1px #984625}
+  .cases .cf-film:has(.cf-pick) figure:hover .cf-print::after{border:2px solid #a45534}
+}
+@media(forced-colors:active){
+  .cases .cf-pick{forced-color-adjust:auto}
+  .cases .cf-direction strong{border:1px solid}
+}
+
+.cases .cf-assist {
+  display:flex;align-items:center;gap:.5rem;justify-self:start;
+  min-height:44px;cursor:pointer;font-size:.9rem;font-weight:600;
+}
+.cases .cf-assist input {width:1.15rem;height:1.15rem;margin:0;accent-color:var(--cf-brass);cursor:pointer}
+
+@media(max-width:29rem){
+  .cases .cf-assist {margin-block:-.34rem}
+}

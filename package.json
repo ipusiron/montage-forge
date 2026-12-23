@@ -1,0 +1,8 @@
+{
+  "name": "montage-forge",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/clues.test.js test/draft.test.js test/features.test.js test/model.test.js test/origin.test.js test/photo-fit.test.js test/profile-fit.test.js test/release.test.js test/scan-mesh.test.js"
+  }
+}

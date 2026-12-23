@@ -1,0 +1,183 @@
+/* Direct editing tools. Keep the portrait and view controls in place. */
+#sculptHost{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  padding-top:6px;margin-top:6px;border-top:1px solid #ffffff3d
+}
+#sculptHost button{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  color:var(--paper);background:#0a24223d;border:1px solid #8aa19b;
+  font-size:.875rem;padding:4px
+}
+#sculptHost button[aria-pressed=true]{
+  color:var(--ink);background:var(--paper);border-color:var(--paper);
+  box-shadow:inset 0 -3px var(--gold);outline-color:var(--dark)
+}
+#sculptHost .ico{width:1.12rem;height:1.12rem;flex:none}
+.sf-hint{font-size:.875rem;line-height:1.35;color:#ffe2a6;text-wrap:balance;flex:1}
+.sf-hint:not([hidden])~#compare{max-width:48%;flex-shrink:0}
+.compare:has(.sf-hint:not([hidden]))>span,
+.ground:has(.sf-layer:not([hidden])) .technical{display:none}
+.sf-layer{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  pointer-events:none;z-index:3;touch-action:none
+}
+.sf-layer button{
+  background:transparent;padding:0;border:0;pointer-events:auto;touch-action:none;
+  min-width:44px;min-height:44px
+}
+.sf-handles button{
+  position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;
+  display:grid;place-items:center;cursor:grab;border-radius:50%
+}
+.sf-handles button:active{cursor:grabbing}
+.sf-handles b{
+  display:grid;place-items:center;position:relative;width:30px;height:30px;
+  background:var(--dark);color:var(--paper);font-size:1.16rem;line-height:1;
+  border:1px solid var(--paper);border-radius:50%;box-shadow:0 2px 4px #10222173
+}
+.sf-handles i{
+  position:absolute;top:50%;left:50%;height:1px;pointer-events:none;
+  background:var(--paper);box-shadow:0 1px 1px var(--ink);transform-origin:left center
+}
+.sf-handles i::before{
+  content:"";position:absolute;right:-12px;top:-12px;width:24px;height:24px;
+  border-radius:50%;pointer-events:auto
+}
+.sf-handles i::after{
+  content:"";position:absolute;right:-3px;top:-3px;width:5px;height:5px;
+  border:1px solid var(--paper);border-radius:50%;background:var(--dark);box-shadow:0 1px 2px #0007
+}
+.sf-handles button[aria-pressed=true] b,.sf-handles button[aria-pressed=true] i::after{
+  color:var(--ink);background:var(--gold);border-color:var(--dark)
+}
+.sf-handles button[aria-pressed=true] i{background:var(--gold);height:2px}
+#markPad{
+  display:block;position:relative;width:auto;height:100%;aspect-ratio:1;
+  max-width:100%;max-height:100%;border-radius:0;cursor:crosshair;overflow:hidden
+}
+#markPad span{
+  position:absolute;width:19px;height:19px;margin:-9.5px 0 0 -9.5px;border:2px solid var(--paper);
+  border-radius:50%;box-shadow:0 0 0 1px var(--dark),inset 0 0 0 1px var(--dark);pointer-events:none
+}
+#markPad i{
+  position:absolute;width:15px;height:15px;transform:translate(-50%,-50%);pointer-events:none;
+  border:1.5px dashed #ffda87;border-radius:50%;box-shadow:0 0 0 1px #20140bcc
+}
+#markPad[data-move]{cursor:grab}
+#markPad[data-move]:active{cursor:grabbing}
+#markPad span.sf-aim{border-style:dashed}
+#markPad span.sf-aim::after{
+  content:"";position:absolute;top:50%;left:50%;width:3px;height:3px;
+  margin:-1.5px;border-radius:50%;background:var(--dark);box-shadow:0 0 0 1px var(--paper)
+}
+body .console .sf-layer button:is(:active,:hover){transform:none;box-shadow:none;filter:none}
+.console .sf-layer button:focus-visible{outline:3px solid var(--dark);box-shadow:inset 0 0 0 5px var(--paper)}
+.sf-panel{
+  background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:9px;
+  margin:10px 0;font-size:.875rem;overflow-wrap:anywhere
+}
+.sf-panel p{margin-top:6px;line-height:1.5}
+.sf-panel :is(select,input){width:100%;height:44px;margin:0;font-size:1rem}
+.sf-panel select{background:var(--paper);border:1px solid var(--frame);border-radius:5px;padding:4px}
+.sf-panel button{padding:4px}
+.sf-panel button[aria-pressed=true]{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.sf-panel :is(button,select):focus-visible{outline-offset:-3px}
+.sf-panel button[aria-pressed=true]:focus-visible{outline-color:var(--gold)}
+.sf-step,.sf-list,.sf-kinds,.sf-colors,.sf-slider{display:grid;align-items:center;gap:5px}
+.sf-step{grid-template-columns:minmax(0,1fr) 44px 2em 44px}
+.sf-step button{font-size:1.15rem;line-height:1}
+.sf-panel output{font-variant-numeric:tabular-nums;font-weight:700;text-align:center}
+.sf-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sf-list{grid-template-columns:minmax(0,1fr) auto;margin-block:7px}
+#deleteSpot{color:var(--rust);padding-inline:10px}
+.sf-colors{grid-template-columns:repeat(5,minmax(44px,1fr));gap:3px}
+.sf-colors button{padding:3px 1px;font-size:.8rem}
+.sf-colors button::before{
+  content:"";display:block;margin:0 auto 3px;border-radius:50%;width:15px;height:15px;
+  background:var(--sf-swatch);border:1px solid #ffffffc9;box-shadow:0 0 0 1px var(--ink)
+}
+[data-spot-color="0"]{--sf-swatch:#7b4935}
+[data-spot-color="1"]{--sf-swatch:#242123}
+[data-spot-color="2"]{--sf-swatch:#a04534}
+[data-spot-color="3"]{--sf-swatch:#e8b351}
+[data-spot-color="4"]{--sf-swatch:#c0c9cf}
+.sf-slider{grid-template-columns:4.5em minmax(0,1fr) 3em;font-weight:650}
+.sf-slider output{text-align:right}
+.sf-slider input:focus-visible{outline-offset:-3px}
+@media(min-width:480px){
+  #sculptHost{gap:8px}
+  #sculptHost button{font-size:.95rem}
+  .sf-panel{padding:12px}
+  .sf-colors button{font-size:.875rem}
+}
+@container (max-width:17rem){
+  #sculptHost .ico{display:none}
+  .sf-colors{grid-template-columns:repeat(3,minmax(44px,1fr))}
+  .sf-kinds{grid-template-columns:repeat(2,minmax(44px,1fr))}
+  .sf-step{grid-template-columns:repeat(3,minmax(44px,1fr))}
+  .sf-step select,.sf-slider input{grid-column:1/-1}
+  .sf-slider{grid-template-columns:1fr auto}
+  .sf-slider output{grid-area:1/2}
+}
+@container (max-width:22rem){
+  .sf-hint{font-size:.81rem}
+  .sf-hint:not([hidden])~#compare{max-width:46%;padding-inline:4px}
+}
+@media(forced-colors:active){
+  .sf-colors button::before{forced-color-adjust:none}
+  .sf-handles i{background:CanvasText}
+  .sf-handles button[aria-pressed=true] b{background:Highlight;color:HighlightText}
+  #markPad :is(span,i){border-color:Highlight}
+}
+@media print{
+  #sculptHost,.sf-layer,.sf-panel{display:none}
+}
+
+/* Give the two drawing tools the front row on narrow screens. */
+#markTip{color:var(--rust);font-weight:600;margin:8px 0 4px}
+#otherMarks{margin-top:6px}
+.sf-random{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-top:9px}
+.sf-random select{min-width:0;padding-inline:5px}
+#randomMarks,#addRandomMarks{font-weight:650;border-color:var(--rust);color:var(--rust)}
+#randomMarks{display:flex;align-items:center;justify-content:center;gap:6px}
+#randomMarks .ico{flex:none;width:18px;height:18px;transform:rotate(-12deg)}
+.sf-roll-note{display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin-top:5px;border-bottom:1px solid var(--line);padding-bottom:7px}
+#randomTip{font-size:.83rem;line-height:1.45;color:var(--muted)}
+#addRandomMarks{flex:none;padding-inline:10px}
+@container (max-width:19rem){
+  #randomMarks{font-size:.83rem;gap:3px}
+  #randomMarks .ico{width:15px;height:15px}
+  .sf-random select{padding-inline:2px}
+}
+@media(forced-colors:active){
+  #randomMarks:disabled,#addRandomMarks:disabled{color:GrayText;border-color:GrayText}
+}
+#scarTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:7px}
+#scarTools button{padding:3px;font-size:.84rem}
+#scarTools [aria-pressed=true]{background:var(--gold);color:var(--ink)}
+#freeMarks,#convertCheek{display:block;width:100%;margin-top:8px;color:var(--rust);border-color:currentColor}
+#freeMarks{font-size:.94rem;padding:7px}
+#convertCheek{margin-bottom:6px}
+.sf-footer{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.sf-footer small{font-size:.8rem;color:var(--muted);line-height:1.4}
+#finishMarks{flex:none;padding-inline:10px;font-weight:650}
+#markPad span{border:1.5px solid #ffda87;border-radius:50%;box-shadow:0 0 0 1px #20140bd9}
+.sf-kinds [data-spot-type="0"]::before,
+.sf-kinds [data-spot-type="1"]::before{content:'';display:inline-block;vertical-align:middle;margin-right:.5em;background:currentColor}
+.sf-kinds [data-spot-type="0"]::before{width:5px;height:5px;border-radius:50%}
+.sf-kinds [data-spot-type="1"]::before{width:13px;height:3px;border-radius:100%;transform:rotate(-38deg)}
+@media(max-width:420px){
+  #markPad i{width:11px;height:11px}
+  #markPad span:not(.sf-aim){width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+  #sculptHost [data-sculpt-mode="marks"] .ico{display:none}
+  #sculptPanel .sf-kinds{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #sculptPanel .sf-slider{grid-template-columns:3.5em minmax(0,1fr) 2.6em}
+  :lang(en) #sculptPanel .sf-slider{grid-template-columns:4.75em minmax(0,1fr) 2.6em}
+  #sculptPanel .sf-slider :is(output,input){grid-area:auto}
+  #sculptPanel .sf-colors{grid-template-columns:repeat(5,minmax(44px,1fr))}
+  .sf-footer small{font-size:.76rem}
+}
+@media(forced-colors:active){
+  #markPad :is(span,i){border-color:Highlight}
+}

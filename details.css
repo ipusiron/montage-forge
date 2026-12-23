@@ -1,0 +1,87 @@
+.mouthViews{display:flex;gap:.4rem;margin:8px 0}
+.mouthViews button{flex:1;min-height:44px}
+.mouthViews [aria-pressed=true]{border-bottom:3px solid var(--gold);font-weight:700;background:var(--chosen);color:var(--ink)}
+#mouthDetail{max-width:100%;height:auto;aspect-ratio:2;display:block;margin:auto}
+#mouthInset{height:auto;aspect-ratio:2;object-fit:contain}
+#field-teeth .fine{margin-top:.4em}
+#controls .toothView{display:block}
+#controls .toothView figure{max-width:400px;margin:auto}
+@media(forced-colors:active){.mouthViews [aria-pressed=true]{border:3px double Highlight}}
+
+.console .strip #fiveViews{display:grid;gap:1px;width:auto;min-width:57px;font-size:.75rem;line-height:1.15;color:var(--gold);border:1px solid var(--line)}
+.console .strip #angle{margin:0;font-size:.76rem}
+.contactStrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:5px}
+.contactStrip button{padding:3px}
+.contactStrip canvas{display:block;width:100%;background:#3b4046}
+.contactStrip [aria-pressed=true]{border:2px solid var(--gold)}
+#sheetFive,#sheetOne{margin:0 0 .35rem}
+@media(min-width:880px) and (min-height:680px){
+  .console:has(#mouthInset:not([hidden])) .glass{height:clamp(280px,47svh,450px)}
+  .compare .sf-hint[hidden]~#mouthInset:not([hidden]){display:block;width:clamp(122px,19svh,190px);border-radius:6px}
+  .compare:has(#mouthInset:not([hidden])) #compare{max-width:32%}
+  .compare:has(#mouthInset:not([hidden])) span{min-width:0;overflow-wrap:anywhere}
+}
+@media(max-width:360px){.console .strip #fiveViews{min-width:55px;padding:2px}.console .strip #angle{font-size:.67rem}}
+
+@media(max-width:350px){
+  #field-glasses .opts,#field-teeth .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+#controls :is(#field-glasses,#field-teeth) button{overflow-wrap:anywhere;min-width:0}
+
+#proofGrid button[data-loading]::before{content:attr(data-loading);position:absolute;inset:0 0 1.6rem;display:grid;place-items:center;background:#25272a;color:#f2cf93;font-size:.78rem}
+#pairTeeth{font-size:.8rem;line-height:1.45;margin:.35rem 0}
+#pairTeeth canvas{width:100%;height:auto;aspect-ratio:2;border-radius:4px}
+#pairTeeth .proofPair{margin-bottom:.25rem}
+#finishCredit{font-size:.86rem;line-height:1.55}
+.rec-controls>p.fine{margin:.2rem 0;grid-column:1/-1}
+@media(max-width:639px){
+  .bench .firstChoice #guide{flex:1.36;line-height:1.3;background:var(--chosen);color:var(--rust)}
+  .bench .firstChoice button{min-width:0;padding-inline:4px}
+}
+
+/* Keep the edited mouth, the difference table and exit accessible together. */
+.console:has(#compareModes:not([hidden])) .compare:has(#mouthInset:not([hidden])){
+  display:grid;position:relative;grid-template-columns:minmax(80px,1.2fr) repeat(2,minmax(0,1fr));gap:4px
+}
+.console:has(#compareModes:not([hidden])) .compare:has(#mouthInset:not([hidden])) button{
+  max-width:none;min-width:0;justify-content:center;padding-inline:3px;overflow-wrap:anywhere
+}
+.console:has(#compareModes:not([hidden])) #mouthInset:not([hidden]){display:block;width:100%;max-height:68px}
+.console:has(#compareModes:not([hidden])) .compare:has(#mouthInset:not([hidden]))>span{
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+.console:has(#compareModes:not([hidden])) .compare:has(#mouthInset:not([hidden])) #compare{grid-column:3}
+@media(max-width:879px) and (min-height:560px){
+  .bench:has(.editor .mf-dental) .glass:is(.dual,.overlap){height:clamp(122px,20svh,188px)}
+}
+
+.console:has(#compareModes:not([hidden])) .compare:has(#mouthInset:not([hidden]))::after{
+  content:'B';position:absolute;left:1px;bottom:3px;border-radius:3px;line-height:1;padding:3px;
+  font-size:.72rem;font-weight:700;background:var(--film);color:var(--rust);pointer-events:none
+}
+
+#wholeFace,#dentalFocus{display:none}
+#purpose{margin:.4rem 0}
+@media (max-width:879px) and (min-height:560px){
+  .mouthViews{flex-wrap:wrap}
+  .mouthViews button{font-size:.85rem;overflow-wrap:anywhere;padding:3px}
+  #dentalFocus{display:block;color:var(--rust)}
+  .console.dentalFocus>:is(.strip,.ground,.views,#compareModes,#sculptHost),
+  .console.dentalFocus .compare>:not(#mouthInset),
+  .console.dentalFocus+.editor #dentalFocus{display:none}
+  .console.dentalFocus #wholeFace{display:block;width:100%;min-height:44px}
+  .bench .console.dentalFocus:has(#compareModes) .compare:has(#mouthInset:not([hidden])){
+    display:flex;justify-content:center;align-items:center;margin:5px 0 0
+  }
+  .bench .console.dentalFocus:has(#compareModes) .compare #mouthInset:not([hidden]){
+    display:block;width:auto;flex:none;height:clamp(88px,15svh,132px);max-height:none;max-width:100%
+  }
+  .console.dentalFocus+.editor :is(button,input){scroll-margin-top:calc(16svh + 86px)}
+}
+@media(min-width:880px) and (min-height:680px){
+  #controls .toothView{display:grid;grid-template-columns:minmax(130px,1fr) minmax(146px,1.3fr);gap:3px 10px}
+  #controls .toothView figure{grid-row:1/3;grid-column:2}
+  #controls .toothView .mouthViews{margin:0}
+  #controls .toothView button{font-size:.82rem;padding:2px;overflow-wrap:anywhere}
+  #controls .toothView #mouthNote{font-size:.82rem}
+}

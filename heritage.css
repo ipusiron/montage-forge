@@ -1,0 +1,70 @@
+/* Historical portrait studies. */
+#photoEntry #fromHistory{grid-column:1/-1;justify-content:space-between;padding:6px 12px;color:var(--ink);background:var(--wash)}
+#fromHistory span{display:flex;align-items:center;gap:8px}
+#fromHistory small{color:var(--rust);font-size:.83rem}
+#dialog:has(.portraitGallery){width:min(94vw,690px);max-height:96dvh}
+#dialog:has(.portraitGallery) .dialogBody{display:block}
+.portraitGallery{font-size:.93rem;line-height:1.55}
+#portraitGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#portraitGrid button{display:block;padding:6px;min-width:0;background:var(--wash);color:var(--ink);font-size:.94rem}
+#portraitGrid canvas{display:block;aspect-ratio:1;width:100%;border-radius:4px}
+#portraitGrid span{display:block;padding:8px 2px 2px;line-height:1.35}
+#portraitGrid button:focus-visible{border-color:var(--gold);color:var(--rust)}
+@media(hover:hover){#portraitGrid button:hover{border-color:var(--gold);color:var(--rust)}}
+.portraitGallery footer{display:block;text-align:left;font-size:.81rem;line-height:1.6;margin:0;padding:10px 0 0;border-top:1px solid var(--frame);color:var(--muted)}
+.portraitGallery a,#historyCredit a,.photoOverlay a{color:var(--rust);text-underline-offset:.22em}
+#historyCredit{display:flex;flex:1 1 55%;align-items:center;justify-content:flex-end;font-size:.82rem;line-height:1.4}
+#photoViews:has(#historyBack:not([hidden])) #historyBack{flex:none}
+@media(max-width:560px){
+  #portraitGrid{gap:7px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #portraitGrid button{font-size:.82rem;padding:4px}
+  #dialog:has(.portraitGallery) .dialogBody{padding:10px}
+  #dialog:has(.portraitGallery) .dialogHead{padding:6px 10px}
+  #dialog:has(.portraitGallery) h2{font-size:1.12rem}
+  #historyCredit{grid-column:1/-1;justify-content:flex-start}
+  #photoViews:has(#historyBack:not([hidden])) #historyBack{grid-column:1/-1}
+}
+@media(forced-colors:active){#portraitGrid canvas{forced-color-adjust:none}}
+@media print{.portraitGallery{display:none!important}}
+
+/* Browse a local collection one sheet of six at a time. */
+.portraitFallback,.portraitTools,.portraitPages{display:flex;align-items:center;gap:12px}
+.portraitFallback{border-left:3px solid var(--gold);background:var(--wash);padding:7px 10px;font-size:.87rem;border-radius:4px}
+.portraitFallback p{flex:1;line-height:1.5}
+#portraitPhoto:not(.primary),#portraitClear{color:var(--rust);background:var(--paper);border-color:var(--frame)}
+#portraitPhoto{flex:none}
+.portraitTools{margin:12px 0 8px}
+.portraitRegions{display:flex;flex:1 1 auto;gap:4px}
+.portraitRegions button{flex:1 1 auto;padding:4px}
+.portraitRegions span{margin-left:2px;font:600 .8rem/1.2 Consolas,monospace}
+.portraitRegions [aria-pressed=true]{color:var(--on-gold);background:var(--gold);border-color:var(--gold);box-shadow:inset 0 -3px #39210055}
+.portraitGallery #portraitSearch{flex:0 1 42%;min-width:0;height:44px;margin:0;font-size:1rem}
+.portraitPages{justify-content:space-between;gap:6px}
+.portraitPages button{padding-inline:12px;min-width:72px;flex:none}
+#portraitStatus{font-variant-numeric:tabular-nums;font-weight:650;text-align:center;font-size:.9rem}
+#portraitNext:enabled{color:var(--rust);border-color:var(--gold)}
+.portraitPending{display:grid;place-items:center;aspect-ratio:1;background:var(--paper);border-radius:4px}
+#portraitClear{grid-column:1/-1}
+#portraitGrid button{scroll-margin-block:72px 10px}
+#portraitGrid button:focus-visible{outline-offset:2px}
+#portraitGrid button span{font-size:.9rem}
+.portraitGallery footer a{display:inline-flex;align-items:center;min-height:44px}
+#portraitMore{display:none}
+@media(max-width:560px),(max-height:720px){
+ #portraitMore{display:block;width:100%;margin:0 0 12px;color:var(--rust);border-color:var(--frame)}
+}
+@media(max-width:560px){
+ .portraitTools{display:grid;grid-template-columns:minmax(0,1fr);margin-block:9px 6px;gap:6px}
+ .portraitFallback{font-size:.79rem;gap:6px;padding-inline:6px}
+ #portraitPhoto{padding:5px;font-size:.8rem;flex:0 1 auto;max-width:42%}
+ .portraitGallery #portraitSearch{font-size:1rem}
+ #portraitGrid button span{font-size:.83rem}
+ #portraitStatus{font-size:.82rem}
+ .portraitPages button{padding-inline:4px}
+}
+@media(max-width:360px){
+ .portraitRegions button{font-size:.86rem}
+}
+@media(forced-colors:active){
+ .portraitRegions [aria-pressed=true]{border:2px solid Highlight;text-decoration:underline}
+}
