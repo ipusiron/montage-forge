@@ -71,7 +71,7 @@
               <rect x="5" y="3" width="24" height="25" rx="5"/><path d="M5 9h24M5 19h24M17 9v10M10 28l-5 6m19-6 5 6M9 32h16M14 6h6"/>
               <path d="M10 23h2m10 0h2" stroke-width="3"/>
             </g></svg>
-            <div><small>${t('海浜駅　忘れ物係','Seaside Station · Lost & Found')}</small><strong>${t('終電と紺の手帳','The last train & the navy notebook')}</strong></div>
+            <div><small>${t('相馬駅　忘れ物係','Sōma Station · Lost & Found')}</small><strong>${t('終電と紺の手帳','The last train & the navy notebook')}</strong></div>
           </div>
           <div class="cf-index" role="group" aria-label="${t('場面を選ぶ','Choose a scene')}">
             ${titles.map((title, i) => button('tab' + i, `${done[i] ? doneMark : `<span>0${i+1}</span>`}${title}`, '', i === current)).join('')}

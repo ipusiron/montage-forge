@@ -379,8 +379,9 @@ function help(){
     [t('04　仕上げと保存','04　Finish and save'),
      t('［鉛筆画・写実調］で画風を選べます。［3方向 × 3画風の一覧を作る］なら、正面・斜め・真横を3D、鉛筆画、写実調で見比べて1枚のPNGに保存できます。左右の横顔を比べるには［5方向］を使います。［特徴データ（CSV）］で設定値の表を保存できます。','Open Pencil / realistic and choose Make a 3-angle × 3-style sheet to save nine views in one PNG. To compare left and right profiles, select 5 views. Feature values (CSV) exports a table of settings.')],
     [names()[1],
-     t('駅の忘れ物係になって、紺の手帳を探す人の似顔絵を作ります。横顔を見比べて話に合う案をすべて選びます。迷ったら［目印とヒントを表示］を使えます。次に右耳の記録を仕上げ、翌朝の窓口で手帳の中身を確かめます。','At Lost & Found, pick every profile that fits the accounts. Turn on Show guides and hints if needed. Complete the right ear note and compare the next morning’s visitor’s reply with the notebook.'),
-     t('［03 証言を重ねる］では、16案に証言を1つずつ加え、自分の想像との違いを確かめます。','In 03, apply each clue to 16 sketches and test your own assumptions.')],
+     t('相馬駅の忘れ物係になって、紺の手帳を探す人の似顔絵を作ります。横顔を見比べて話に合う案をすべて選びます。迷ったら［目印とヒントを表示］を使えます。次に右耳の記録を仕上げ、翌朝の窓口で手帳の中身を確かめます。','At Sōma Station’s Lost & Found, pick every profile that fits the accounts. Turn on Show guides and hints if needed. Complete the right ear note and compare the next morning’s visitor’s reply with the notebook.'),
+     t('［03 証言を重ねる］では、16案に証言を1つずつ加え、自分の想像との違いを確かめます。','In 03, apply each clue to 16 sketches and test your own assumptions.'),
+     t('舞台となる「相馬駅」は、作者IPUSIRONの生まれ故郷にちなんで名付けました。ゲームに登場する駅の構内や人物、出来事はすべて創作です。','IPUSIRON named Sōma Station after his hometown. The station layout, characters and events in this story are fictional.')],
     [names()[2],t('髪型・眼鏡・ひげ・ほおの4つを覚えてください。答えを選んだら、次へ進む前に自信の有無を記録できます。最後に、自信があったのに間違えた特徴がないか見てみましょう。自信が未指定の回答と保留は、自信別の正答率に含めません。','Study the hair, glasses, facial hair and cheeks. After each choice you can rate your confidence before moving on. Did you feel sure about a detail you missed? Unrated and open answers do not count towards accuracy by confidence.')],
     [names()[3],t('保存した案はこのブラウザーに残ります。別の端末で編集を続けるにはJSONを保存し、移動先の人物帳で開きます。名前やメモは架空の設定にしてください。','Saved portraits stay in this browser. To move a portrait, export its JSON and open it in the other album. Use fictional details only.')]
   ];

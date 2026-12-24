@@ -44,7 +44,7 @@ In [Witnesses](https://ipusiron.github.io/montage-forge/?lang=en#witnesses), hel
 | Section | What you can do |
 |---|---|
 | Studio | Choose from eight starting faces per set. Adjust the face using six head shapes, eyelids, nose profile, facial asymmetry, expression, hair, facial hair, makeup, skin detail, front teeth, glasses and cheek marks. Directions refer to the model’s own left and right. |
-| Witnesses | Work at Seaside Station’s lost and found. Prepare a sketch and notes for the morning clerk, then compare the visitor’s reply with the notebook’s contents. Use 16 sketches to separate accounts from guesses. |
+| Witnesses | Work at Sōma Station’s lost and found. Prepare a sketch and notes for the morning clerk, then compare the visitor’s reply with the notebook’s contents. Use 16 sketches to separate accounts from guesses. |
 | Memory | Observe for five seconds or at your own pace. Recall hair, glasses, facial hair and cheek marks (a mole or scar). You can say “I don’t remember” or “I didn’t look.” Swap the stand-ins and check whether your answers change. |
 | Album | Keep up to 24 portraits including versions. Search notes and tags, star favorites, compare revisions or practice from a saved portrait. |
 
@@ -53,6 +53,8 @@ In [Witnesses](https://ipusiron.github.io/montage-forge/?lang=en#witnesses), hel
 ## 🚉 Witnesses · The last train and the navy notebook
 
 A passenger has taken the last train home. The notebook they were looking for has just turned up. What can you tell the morning clerk?
+
+IPUSIRON named Sōma Station after his hometown. The station layout, characters and events in this story are fictional.
 
 1. **Compare faces.** Select **Profiles & next witness**. Compare the tip of each nose with the front of the frames. Tap every face or letter that fits the account, then select **Check answers**. Drag sideways to turn all three faces together.
 2. **Make sketch D.** Move the chin slider. Which details came from the witnesses? Which did you supply? Choose **02 Check the right ear** to continue.
